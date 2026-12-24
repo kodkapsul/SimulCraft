@@ -1,5 +1,5 @@
 //! Component list catalog. Names and categories match `ItemLibrary::loadItems`.
-//! Search / expand live here so the QML list can stay a flat visible-row model.
+//! Search and expansion backing a flat visible-row component list.
 
 use crate::canvas::PlaceKind;
 

@@ -2,93 +2,93 @@
 <item itemtype="Battery" CircId="Battery-1" Voltage="5 V" Resistance="1 mΩ" Pos="-332,-128" rotation="90" ShowProp="Voltage" />
 <item itemtype="Diode" CircId="Diode-1" Zener="false" MaxCurrent="1 A" Resistance="50 mΩ" BrkDownV="0 V" SatCurrent="171.43528193 nA" EmCoef="2" Pos="-304,-232" rotation="270" />
 <item itemtype="Diode" CircId="Diode-2" Zener="false" MaxCurrent="1 A" Resistance="50 mΩ" BrkDownV="0 V" SatCurrent="171.43528193 nA" EmCoef="2" Pos="-308,-128" rotation="270" />
-<item itemtype="Ground" CircId="Ground-1" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-144,-84" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Mosfet" CircId="Mosfet-1" PChannel="false" Depletion="false" RDSon="1 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-136,-152" idLabPos="18,0" valLabPos="-16,20" />
-<item itemtype="Mosfet" CircId="Mosfet-2" PChannel="false" Depletion="false" RDSon="3.5 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-96,-72" idLabPos="18,0" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-6" Resistance="100 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-184,-152" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Resistor" CircId="Resistor-7" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-160,-124" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-1" Name="PWM" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-212,-152" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-8" Resistance="1.2 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-104,-196" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-10.6097,-20.0531" />
-<item itemtype="Resistor" CircId="Resistor-9" Resistance="10 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-112" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-2" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-72,-196" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-10" Resistance="120 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-140,-72" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Resistor" CircId="Resistor-11" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-116,-44" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-3" Name="SENSE_EN" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-168,-72" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Ground" CircId="Ground-2" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,12" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-12" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-52,-144" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Resistor" CircId="Resistor-13" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-52,-88" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-4" Name="COIL_ADC" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-40,-116" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Node" CircId="Node-1" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-160,-152" />
-<item itemtype="Node" CircId="Node-2" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-144,-108" />
-<item itemtype="Node" CircId="Node-3" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-116,-72" />
-<item itemtype="Node" CircId="Node-4" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-180" />
-<item itemtype="Node" CircId="Node-5" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-52,-116" />
-<item itemtype="Node" CircId="Node-6" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-16" />
-<item itemtype="Node" CircId="Node-7" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-20" />
-<item itemtype="Node" CircId="Node-8" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-128,-180" />
-<item itemtype="Resistor" CircId="Resistor-14" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Battery" CircId="Battery-2" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="76,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
-<item itemtype="Battery" CircId="Battery-3" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="124,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
-<item itemtype="Resistor" CircId="Resistor-15" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Resistor" CircId="Resistor-16" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Resistor" CircId="Resistor-17" Resistance="4.7 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Ground" CircId="Ground-3" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="52,-176" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Ground" CircId="Ground-4" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="124,-80" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Tunnel" CircId="Tunnel-5" Name="PIL1" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="112,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Tunnel" CircId="Tunnel-6" Name="PIL2" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="156,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Tunnel" CircId="Tunnel-7" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="168,-204" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Node" CircId="Node-9" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-204" />
-<item itemtype="Node" CircId="Node-10" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="124,-100" />
-<item itemtype="Node" CircId="Node-11" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-148" />
-<item itemtype="Node" CircId="Node-12" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-148" />
-<item itemtype="Node" CircId="Node-13" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-204" />
-<item itemtype="Battery" CircId="Battery-4" Voltage="5 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\CircuitSimulator" Pos="-332,-128" rotation="90" ShowProp="Voltage" />
-<item itemtype="Diode" CircId="Diode-3" Zener="false" MaxCurrent="1 A" Resistance="50 mΩ" BrkDownV="0 V" SatCurrent="171.43528193 nA" EmCoef="2" SourceDir="D:\projeler\rust\CircuitSimulator" Pos="-304,-232" rotation="270" />
-<item itemtype="Diode" CircId="Diode-4" Zener="false" MaxCurrent="1 A" Resistance="50 mΩ" BrkDownV="0 V" SatCurrent="171.43528193 nA" EmCoef="2" SourceDir="D:\projeler\rust\CircuitSimulator" Pos="-308,-128" rotation="270" />
-<item itemtype="Ground" CircId="Ground-5" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-144,-84" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Mosfet" CircId="Mosfet-3" PChannel="false" Depletion="false" RDSon="1 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-136,-152" idLabPos="18,0" valLabPos="-16,20" />
-<item itemtype="Mosfet" CircId="Mosfet-4" PChannel="false" Depletion="false" RDSon="3.5 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-96,-72" idLabPos="18,0" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-18" Resistance="100 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-184,-152" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Resistor" CircId="Resistor-19" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-160,-124" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-8" Name="PWM" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-212,-152" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-20" Resistance="1.2 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-104,-196" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-10.6097,-20.0531" />
-<item itemtype="Resistor" CircId="Resistor-21" Resistance="10 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-112" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-9" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-72,-196" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-22" Resistance="120 Ω" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-140,-72" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Resistor" CircId="Resistor-23" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-116,-44" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-10" Name="SENSE_EN" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-168,-72" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Ground" CircId="Ground-6" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,12" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Resistor" CircId="Resistor-24" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-52,-144" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Resistor" CircId="Resistor-25" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-52,-88" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Tunnel" CircId="Tunnel-11" Name="COIL_ADC" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-40,-116" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Node" CircId="Node-14" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-160,-152" />
-<item itemtype="Node" CircId="Node-15" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-144,-108" />
-<item itemtype="Node" CircId="Node-16" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-116,-72" />
-<item itemtype="Node" CircId="Node-17" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-180" />
-<item itemtype="Node" CircId="Node-18" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-52,-116" />
-<item itemtype="Node" CircId="Node-19" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-16" />
-<item itemtype="Node" CircId="Node-20" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-20" />
-<item itemtype="Node" CircId="Node-21" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-128,-180" />
-<item itemtype="Resistor" CircId="Resistor-26" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Battery" CircId="Battery-5" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="76,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
-<item itemtype="Battery" CircId="Battery-6" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="124,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
-<item itemtype="Resistor" CircId="Resistor-27" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Resistor" CircId="Resistor-28" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Resistor" CircId="Resistor-29" Resistance="4.7 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
-<item itemtype="Ground" CircId="Ground-7" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="52,-176" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Ground" CircId="Ground-8" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="124,-80" idLabPos="-16,8" valLabPos="-16,20" />
-<item itemtype="Tunnel" CircId="Tunnel-12" Name="PIL1" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="112,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Tunnel" CircId="Tunnel-13" Name="PIL2" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="156,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Tunnel" CircId="Tunnel-14" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="168,-204" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
-<item itemtype="Node" CircId="Node-22" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-204" />
-<item itemtype="Node" CircId="Node-23" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="124,-100" />
-<item itemtype="Node" CircId="Node-24" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="100,-148" />
-<item itemtype="Node" CircId="Node-25" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-148" />
-<item itemtype="Node" CircId="Node-26" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="148,-204" />
-<item itemtype="Clock" CircId="Clock-1" Voltage="5 V" Frequency="1 kHz" Small="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-228,-312" idLabPos="-64,-24" valLabPos="-16,8" mainComp="true" />
-<item itemtype="Probe" CircId="Probe-1" Threshold="2.5 V" Small="false" ShowVolt="false" PauseAtChange="false" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-48,-372" idLabPos="16,-16" labelrot="45" valLabPos="16,0" valLabRot="45" />
-<item itemtype="Resistor" CircId="Resistor-30" Resistance="1 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-312" rotation="90" idLabPos="-12,-20" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
-<item itemtype="Ground" CircId="Ground-9" SourceDir="D:\projeler\rust\CircuitSimulator\samples" Pos="-88,-232" idLabPos="-16,8" valLabPos="0,0" />
+<item itemtype="Ground" CircId="Ground-1" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-144,-84" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Mosfet" CircId="Mosfet-1" PChannel="false" Depletion="false" RDSon="1 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-136,-152" idLabPos="18,0" valLabPos="-16,20" />
+<item itemtype="Mosfet" CircId="Mosfet-2" PChannel="false" Depletion="false" RDSon="3.5 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-96,-72" idLabPos="18,0" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-6" Resistance="100 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-184,-152" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Resistor" CircId="Resistor-7" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-160,-124" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-1" Name="PWM" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-212,-152" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-8" Resistance="1.2 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-104,-196" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-10.6097,-20.0531" />
+<item itemtype="Resistor" CircId="Resistor-9" Resistance="10 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-112" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-2" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-72,-196" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-10" Resistance="120 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-140,-72" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Resistor" CircId="Resistor-11" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-116,-44" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-3" Name="SENSE_EN" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-168,-72" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Ground" CircId="Ground-2" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,12" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-12" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-52,-144" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Resistor" CircId="Resistor-13" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-52,-88" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-4" Name="COIL_ADC" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-40,-116" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Node" CircId="Node-1" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-160,-152" />
+<item itemtype="Node" CircId="Node-2" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-144,-108" />
+<item itemtype="Node" CircId="Node-3" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-116,-72" />
+<item itemtype="Node" CircId="Node-4" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-180" />
+<item itemtype="Node" CircId="Node-5" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-52,-116" />
+<item itemtype="Node" CircId="Node-6" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-16" />
+<item itemtype="Node" CircId="Node-7" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-20" />
+<item itemtype="Node" CircId="Node-8" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-128,-180" />
+<item itemtype="Resistor" CircId="Resistor-14" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Battery" CircId="Battery-2" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="76,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
+<item itemtype="Battery" CircId="Battery-3" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="124,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
+<item itemtype="Resistor" CircId="Resistor-15" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Resistor" CircId="Resistor-16" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Resistor" CircId="Resistor-17" Resistance="4.7 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Ground" CircId="Ground-3" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="52,-176" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Ground" CircId="Ground-4" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="124,-80" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Tunnel" CircId="Tunnel-5" Name="PIL1" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="112,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Tunnel" CircId="Tunnel-6" Name="PIL2" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="156,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Tunnel" CircId="Tunnel-7" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="168,-204" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Node" CircId="Node-9" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-204" />
+<item itemtype="Node" CircId="Node-10" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="124,-100" />
+<item itemtype="Node" CircId="Node-11" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-148" />
+<item itemtype="Node" CircId="Node-12" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-148" />
+<item itemtype="Node" CircId="Node-13" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-204" />
+<item itemtype="Battery" CircId="Battery-4" Voltage="5 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\SimulCraft" Pos="-332,-128" rotation="90" ShowProp="Voltage" />
+<item itemtype="Diode" CircId="Diode-3" Zener="false" MaxCurrent="1 A" Resistance="50 mΩ" BrkDownV="0 V" SatCurrent="171.43528193 nA" EmCoef="2" SourceDir="D:\projeler\rust\SimulCraft" Pos="-304,-232" rotation="270" />
+<item itemtype="Diode" CircId="Diode-4" Zener="false" MaxCurrent="1 A" Resistance="50 mΩ" BrkDownV="0 V" SatCurrent="171.43528193 nA" EmCoef="2" SourceDir="D:\projeler\rust\SimulCraft" Pos="-308,-128" rotation="270" />
+<item itemtype="Ground" CircId="Ground-5" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-144,-84" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Mosfet" CircId="Mosfet-3" PChannel="false" Depletion="false" RDSon="1 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-136,-152" idLabPos="18,0" valLabPos="-16,20" />
+<item itemtype="Mosfet" CircId="Mosfet-4" PChannel="false" Depletion="false" RDSon="3.5 Ω" Threshold="2 V" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-96,-72" idLabPos="18,0" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-18" Resistance="100 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-184,-152" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Resistor" CircId="Resistor-19" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-160,-124" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-8" Name="PWM" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-212,-152" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-20" Resistance="1.2 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-104,-196" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-10.6097,-20.0531" />
+<item itemtype="Resistor" CircId="Resistor-21" Resistance="10 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-112" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-9" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-72,-196" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-22" Resistance="120 Ω" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-140,-72" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Resistor" CircId="Resistor-23" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-116,-44" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-10" Name="SENSE_EN" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-168,-72" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Ground" CircId="Ground-6" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,12" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Resistor" CircId="Resistor-24" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-52,-144" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Resistor" CircId="Resistor-25" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-52,-88" rotation="90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Tunnel" CircId="Tunnel-11" Name="COIL_ADC" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-40,-116" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Node" CircId="Node-14" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-160,-152" />
+<item itemtype="Node" CircId="Node-15" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-144,-108" />
+<item itemtype="Node" CircId="Node-16" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-116,-72" />
+<item itemtype="Node" CircId="Node-17" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-180" />
+<item itemtype="Node" CircId="Node-18" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-52,-116" />
+<item itemtype="Node" CircId="Node-19" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-16" />
+<item itemtype="Node" CircId="Node-20" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-20" />
+<item itemtype="Node" CircId="Node-21" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-128,-180" />
+<item itemtype="Resistor" CircId="Resistor-26" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Battery" CircId="Battery-5" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="76,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
+<item itemtype="Battery" CircId="Battery-6" Voltage="4 V" Resistance="1 mΩ" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="124,-204" hflip="-1" idLabPos="-18,-22" valLabPos="-10,10" />
+<item itemtype="Resistor" CircId="Resistor-27" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Resistor" CircId="Resistor-28" Resistance="10 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-176" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Resistor" CircId="Resistor-29" Resistance="4.7 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-124" rotation="-90" idLabPos="-16,-24" ShowVal="true" ShowProp="Resistance" valLabPos="-16,5.09055" />
+<item itemtype="Ground" CircId="Ground-7" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="52,-176" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Ground" CircId="Ground-8" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="124,-80" idLabPos="-16,8" valLabPos="-16,20" />
+<item itemtype="Tunnel" CircId="Tunnel-12" Name="PIL1" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="112,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Tunnel" CircId="Tunnel-13" Name="PIL2" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="156,-148" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Tunnel" CircId="Tunnel-14" Name="BAT+" IsBus="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="168,-204" hflip="-1" idLabPos="-16,-24" valLabPos="-16,20" />
+<item itemtype="Node" CircId="Node-22" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-204" />
+<item itemtype="Node" CircId="Node-23" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="124,-100" />
+<item itemtype="Node" CircId="Node-24" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="100,-148" />
+<item itemtype="Node" CircId="Node-25" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-148" />
+<item itemtype="Node" CircId="Node-26" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="148,-204" />
+<item itemtype="Clock" CircId="Clock-1" Voltage="5 V" Frequency="1 kHz" Small="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-228,-312" idLabPos="-64,-24" valLabPos="-16,8" mainComp="true" />
+<item itemtype="Probe" CircId="Probe-1" Threshold="2.5 V" Small="false" ShowVolt="false" PauseAtChange="false" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-48,-372" idLabPos="16,-16" labelrot="45" valLabPos="16,0" valLabRot="45" />
+<item itemtype="Resistor" CircId="Resistor-30" Resistance="1 kΩ" ShowBands="true" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-312" rotation="90" idLabPos="-12,-20" ShowVal="true" ShowProp="Resistance" valLabPos="-16,6" />
+<item itemtype="Ground" CircId="Ground-9" SourceDir="D:\projeler\rust\SimulCraft\samples" Pos="-88,-232" idLabPos="-16,8" valLabPos="0,0" />
 <item itemtype="Connector" CircId="Connector-2" startpinid="Resistor-7-lPin" endpinid="Node-1-1" pointList="-160,-140,-160,-152" />
 <item itemtype="Connector" CircId="Connector-3" startpinid="Resistor-6-rPin" endpinid="Node-1-0" pointList="-168,-152,-160,-152" />
 <item itemtype="Connector" CircId="Connector-4" startpinid="Node-1-2" endpinid="Mosfet-1-Gate" pointList="-160,-152,-152,-152" />

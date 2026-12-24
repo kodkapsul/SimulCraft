@@ -377,7 +377,7 @@ fn trim_recent(list: &mut Vec<String>, cap: usize) {
 
 pub fn data_dir() -> PathBuf {
     let mut dir = dirs::data_dir().unwrap_or_else(|| PathBuf::from("."));
-    dir.push("Circuit Simulator");
+    dir.push("SimulCraft");
     dir
 }
 

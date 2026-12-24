@@ -1,8 +1,10 @@
-# Circuit Simulator
+# SimulCraft
 
-Circuit Simulator is a real-time electronic circuit schematic capture and simulation suite with integrated microcontroller emulation, code editing, and debugging toolchains. Built in Rust and powered by a fluid Qt Quick / QML frontend, it delivers fast, deterministic mixed-signal simulation and embedded systems co-simulation.
+SimulCraft is a Rust-written, Qt-free fork of SimulIDE.
 
-![Circuit Simulator](resources/screenshot.png)
+SimulCraft is a real-time electronic circuit schematic capture and simulation suite with integrated microcontroller emulation, code editing, and debugging toolchains. It is built in Rust with an egui/wgpu desktop interface and delivers deterministic mixed-signal simulation and embedded systems co-simulation.
+
+![SimulCraft](resources/screenshot.png)
 
 ## Features
 
@@ -43,9 +45,9 @@ Circuit Simulator is a real-time electronic circuit schematic capture and simula
 - **Interactive Debugging**: GDB integration with source-level stepping, breakpoints, register watchers, and symbol tables.
 
 ### Modern User Interface & Rendering
-- **Hardware-Accelerated UI**: Fluid Qt Quick / QML interface with custom grid shaders.
+- **Hardware-Accelerated UI**: Rust egui interface backed by Vello and wgpu.
 - **Centralized Theme Engine**: Seamless Light and Dark theme support.
-- **Native Platform Features**: macOS Touch Bar, native menu bars, title bar customization, and Windows DWM integration.
+- **Native Desktop Features**: Native file pickers and window-state persistence on Windows, macOS, and Linux.
 - **High-Resolution Export**: Export circuit schematics directly to vector SVG, PNG, JPEG, and BMP.
 - **Headless CLI**: Run simulations or batch test suites in headless environments (`-nogui`) for CI/CD pipelines.
 
@@ -56,17 +58,15 @@ Circuit Simulator is a real-time electronic circuit schematic capture and simula
 The project is structured as a Rust workspace with modular crates:
 
 ```
-CircuitSimulator/
+SimulCraft/
 ├── crates/
-│   ├── cs-app/       # Qt Quick / QML application shell, native windowing, canvas items
-│   ├── cs-egui/      # Qt-free egui/wgpu application shell
+│   ├── simulcraft/      # egui/wgpu desktop application
 │   ├── cs-engine/    # MNA solver, digital event engine, component catalog, canvas rendering, CLI
 │   ├── cs-mcu/       # Pure-Rust MCU cores (AVR, PIC, 8051, 6502, Z80) and hardware peripherals
 │   ├── cs-qemu/      # QEMU co-simulation bridge and shared-memory arena for ESP32/STM32
 │   └── cs-script/    # Embedded AngelScript engine binding
-├── qml/              # Qt Quick QML components, views, dialogs, and styling
-├── resources/        # Shaders, icons, fonts, translations, MCU definitions, and assets
-└── scripts/          # Build and packaging scripts (macOS app bundler, translations)
+├── resources/        # Icons, fonts, translations, and assets
+└── scripts/          # Translation synchronization
 ```
 
 For the Turkish architecture guide, module responsibilities, and data flows,
@@ -79,7 +79,6 @@ see [ARCHITECTURE.md](ARCHITECTURE.md).
 ### Prerequisites
 
 - **Rust Toolchain**: Rust 2024 edition (Rust 1.85 or later) — [rustup.rs](https://rustup.rs)
-- **Qt 6**: Qt 6.9+ (CI builds with Qt 6.10.3) Core, Gui, Quick, Qml development packages along with `qtshadertools` (`moc`, `rcc`, `qsb`, `qmake`). On Linux, if building against distribution Qt packages rather than the Qt installer, also install private headers and shader baker (e.g., `qt6-base-private-dev` and `qt6-shader-baker` on Debian/Ubuntu)
 - **C++ Compiler**: A C++17 compatible compiler (Clang, GCC, or MSVC)
 - **Host Dependencies (Linux)**: `pkg-config`, `libasound2-dev` (ALSA), `libudev-dev`, `libvulkan-dev`
 
@@ -87,47 +86,15 @@ see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ```sh
 # Clone the repository
-git clone https://github.com/velitasali/CircuitSimulator.git
-cd CircuitSimulator
+git clone https://github.com/kodkapsul/SimulCraft.git
+cd SimulCraft
 
 # Build the application in release mode
-cargo build -p cs-app --release
+cargo build -p simulcraft --release
 
 # Run the application
-cargo run -p cs-app --release
+cargo run -p simulcraft --release
 ```
-
-### Linux AppImage & Debian Package
-
-To build a standalone Linux AppImage and `.deb` package (requires `linuxdeploy` / `linuxdeploy-plugin-qt` / `appimagetool` on `PATH` for the AppImage, and `dpkg-deb` for the `.deb`):
-
-```sh
-cargo build -p cs-app --release
-QT_ROOT="$HOME/Qt/6.10.3/gcc_64" ./scripts/linux/package.sh release
-```
-
-Outputs are written to `dist/linux/`.
-
-### macOS Application Bundle
-
-To build a standalone macOS `.app` bundle:
-
-```sh
-./scripts/macos/bundle.sh release
-```
-
-The output bundle will be generated at `target/release/Circuit Simulator.app`.
-
-### Windows Installer & Bundle
-
-To build a standalone Windows staging directory and Inno Setup installer:
-
-```powershell
-# Build and package with Inno Setup (requires Qt 6 and Inno Setup 6)
-pwsh scripts/windows/package.ps1 -Configuration release -BuildInstaller
-```
-
-The installer executable will be generated at `dist/CircuitSimulator-setup.exe`.
 
 ### Running Tests
 
@@ -151,37 +118,34 @@ port returns an error.
 `VelloGpu::from_device` also lets a host supply its own compatible wgpu device
 and queue instead of using the engine's process-wide GPU context.
 The memory table's typed row and cell-edit helpers are available in
-`cs_engine::memdata` without depending on Qt or its JSON presentation.
+`cs_engine::memdata` without the desktop UI.
 
 ---
 
 ## Command Line Usage
 
-Circuit Simulator can be launched interactively or in headless mode:
+SimulCraft can be launched interactively or in headless mode:
 
 ```sh
-# Launch GUI and open a circuit file
-circuitsimulator path/to/circuit.circ1
-
-# Launch GUI without restoring the previous project session
-circuitsimulator -noproject
+# Launch the desktop application and open a circuit file
+cargo run -p simulcraft -- path/to/circuit.circ1
 
 # Run a circuit headlessly until interrupted
-circuitsimulator -nogui -runcirc path/to/circuit.circ1
+cargo run -p cs-engine --bin simulcraft-cli -- -runcirc path/to/circuit.circ1
 
 # Run automated batch tests across a directory of circuits
-circuitsimulator -nogui -test path/to/circuits/
+cargo run -p cs-engine --bin simulcraft-cli -- -test path/to/circuits/
 
 # Display help and usage information
-circuitsimulator --help
+cargo run -p cs-engine --bin simulcraft-cli -- --help
 ```
 
-For a separate command-line executable that does not require Qt, build and run:
+For the command-line executable, build and run:
 
 ```sh
-cargo build -p cs-engine --bin circuitsimulator-cli
-cargo run -p cs-engine --bin circuitsimulator-cli -- -runcirc path/to/circuit.sim1
-cargo run -p cs-engine --bin circuitsimulator-cli -- -test path/to/circuits/
+cargo build -p cs-engine --bin simulcraft-cli
+cargo run -p cs-engine --bin simulcraft-cli -- -runcirc path/to/circuit.sim1
+cargo run -p cs-engine --bin simulcraft-cli -- -test path/to/circuits/
 ```
 
 The circuit runs until interrupted. Batch mode reports TestUnit results and
@@ -190,15 +154,15 @@ The engine's other native dependencies, including AngelScript and QEMU
 integration, are not removed by this executable.
 Use `--no-default-features` when building to omit native audio and serial access.
 
-### Experimental Qt-free viewer
+### Desktop viewer
 
-The separate `cs-egui` prototype opens a circuit view:
+`simulcraft` opens a circuit view:
 
 ```sh
-cargo run -p cs-egui -- path/to/circuit.sim1
+cargo run -p simulcraft -- path/to/circuit.sim1
 ```
 
-The entry point and shared application state are in `crates/cs-egui/src/main.rs`;
+The entry point and shared application state are in `crates/simulcraft/src/main.rs`;
 document lifecycle, frame orchestration, canvas input/rendering and the
 simulation worker are organized in separate modules. See
 [ARCHITECTURE.md](ARCHITECTURE.md) for the module map and data flow.
@@ -242,7 +206,7 @@ points are not distinguished in the result. The solver adjusts the requested
 step to include both endpoints.
 
 ESP32 co-simulation requires the patched QEMU with the `esp32-cs` machine and
-ESP32 ROM files; a standard or older SimulIDE QEMU is not interchangeable.
+ESP32 ROM files; a standard or older QEMU build is not interchangeable.
 Place the emulator and its runtime libraries in `data/qemu-cosim/bin` beside
 the application, and the ROM files in `data/bin/esp32/rom/bin`.
 `CS_QEMU_DIR` takes precedence when selecting an emulator.
@@ -496,10 +460,8 @@ stopping; a new run clears it. These expanded views currently require exactly
 one instrument of each type in the running circuit, including subcircuits; if
 there are multiple, the view reports the limitation instead of displaying another
 device's data. Their window settings are session controls, not saved circuit
-properties. Protocol decoding and the Qt scope's second cursor are not yet
-available in these windows.
-
-This prototype does not replace the Qt app and has not been benchmarked against it.
+properties. Protocol decoding and a second cursor are not yet available in
+these windows.
 
 For MCU sleep/wake diagnostics, set `CS_TRACE_MCU_SLEEP=1` before launching.
 Transitions and the interrupt vector appear in the simulation console and in
@@ -511,7 +473,7 @@ can wake it. Other AVR sleep modes and wake sources are not fully modeled.
 
 ### Simulation tick benchmark
 
-Measure the engine's existing canvas simulation tick without Qt or rendering:
+Measure the engine's existing canvas simulation tick without desktop rendering:
 
 ```sh
 cargo run --release -p cs-engine --example bench_canvas -- path/to/circuit.sim1 200 5
@@ -519,7 +481,7 @@ cargo run --release -p cs-engine --example bench_canvas -- path/to/circuit.sim1 
 
 The optional numbers are measured and warmup ticks. The report includes tick
 latency percentiles and simulated time per wall second with ticks run back to
-back. This is not a GUI FPS or Qt-versus-egui comparison. Record the circuit,
+back. This is not a GUI FPS measurement. Record the circuit,
 settings, build, machine and workload when comparing runs. The engine's stop
 summary includes warmup; the benchmark measurements exclude it.
 The report also counts ticks above the configured frame interval and the
@@ -539,11 +501,11 @@ cargo run --release -p cs-engine --example bench_render -- path/to/circuit.sim1 
 The optional arguments are measured and warmup frames. It reports CPU scene
 recording, submission, and wall time through GPU completion at 1280x720, DPR 1.
 Frames are serialized; completion includes scheduling and polling overhead,
-not GPU timestamps. It excludes GUI presentation, partial redraw, and simulation,
-so it cannot by itself compare Qt and egui or predict interactive FPS.
+not GPU timestamps. It excludes GUI presentation, partial redraw, and
+simulation, so it cannot by itself predict interactive FPS.
 
 ---
 
 ## License
 
-Circuit Simulator is open-source software distributed under the terms of the GNU General Public License v3 (GPL-3.0-or-later). See [`COPYING`](COPYING) for details.
+SimulCraft is open-source software distributed under the terms of the GNU General Public License v3 (GPL-3.0-or-later). See [`COPYING`](COPYING) for details.

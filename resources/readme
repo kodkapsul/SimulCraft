@@ -1,11 +1,11 @@
 
-Edit CircuitSimulator.desktop in this folder.
+Edit simulcraft.desktop in this folder.
 
-Set the proper path to Circuit Simulator folder.
+Set the proper path to the simulcraft executable if it is not on PATH.
 
-Then you can copy it to your desktop or any other place to lauch Circuit Simulator.
+Then copy it to your desktop or another application launcher location.
 
-To allow opening circuits from your file manager put circuitsimulator-mime.xml file into
+To allow opening circuits from your file manager put simulcraft-mime.xml file into
 ~/.local/share/mime/packages/ folder and then launch
 
 update-mime-database ~/.local/share/mime/

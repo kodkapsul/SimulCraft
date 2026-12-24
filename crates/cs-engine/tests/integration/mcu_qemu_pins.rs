@@ -115,7 +115,7 @@ fn test_circuit_dynamic_pin_direction_pullup_and_unconnected_voltage() {
     let change = canvas.tick();
     assert!(
         !change.items,
-        "sim visual pin-direction updates must not rebuild the QML items model"
+        "sim visual pin-direction updates must not rebuild the UI item model"
     );
     assert!(
         canvas.take_dirty().items.contains(&mcu_id),

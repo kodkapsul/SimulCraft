@@ -628,7 +628,7 @@ impl Ssd1306State {
         }
     }
 
-    /// Encode pixel bitmap as hex string for QML/UI readings.
+    /// Encode pixel bitmap as hex string for UI readings.
     /// Format: page-by-page (8 vertical pixels per byte, 2 hex chars per byte).
     pub fn hex_bitmap(&self) -> String {
         if !self.disp_on {

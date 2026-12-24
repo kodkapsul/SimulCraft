@@ -1,5 +1,4 @@
-//! Plot sample buffers. `PlotDisplay` was a `QQuickPaintedItem`; QML Canvas
-//! draws these traces instead.
+//! Plot sample buffers consumed by the desktop rendering adapter.
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Channel {

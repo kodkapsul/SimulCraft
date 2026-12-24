@@ -1,6 +1,6 @@
 //! Host serial I/O: print modes, the monitor log, and a `serialport` link.
 //!
-//! Replaces Qt `QSerialPort` / `SerialLog` / `SerialMonitor` byte formatting.
+//! Includes byte formatting shared by serial monitors and host I/O.
 //! UART pin timing stays with the later SerialPort / MCU catalog types.
 
 use std::collections::{HashMap, HashSet, VecDeque};

@@ -1596,7 +1596,7 @@ impl Canvas {
         }
     }
 
-    /// Raster / SVG from scene primitives. No Qt.
+    /// Raster / SVG from scene primitives.
     pub fn save_image(
         &self,
         path: impl AsRef<std::path::Path>,

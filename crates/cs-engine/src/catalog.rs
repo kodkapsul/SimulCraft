@@ -444,7 +444,7 @@ pub fn components_dir() -> PathBuf {
     let comps = if !settings.user_path.is_empty() {
         PathBuf::from(&settings.user_path).join("components")
     } else if let Some(data) = dirs::data_dir() {
-        data.join("Circuit Simulator").join("components")
+        data.join("SimulCraft").join("components")
     } else {
         PathBuf::from("components")
     };
@@ -461,7 +461,7 @@ pub fn standard_dirs() -> Vec<PathBuf> {
         dirs.push(u);
     }
     if let Some(data) = dirs::data_dir() {
-        let root = data.join("Circuit Simulator");
+        let root = data.join("SimulCraft");
         dirs.push(root.join("data"));
     }
     let comps = components_dir();

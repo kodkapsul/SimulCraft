@@ -1,5 +1,5 @@
 /*
- * ESP32 SoC and machine, forked as esp32-cs for Circuit Simulator co-simulation
+ * ESP32 SoC and machine, forked as esp32-cs for SimulCraft co-simulation
  *
  * Copyright (c) 2019 Espressif Systems (Shanghai) Co. Ltd.
  * Copyright (c) 2026 Veli Tasali (esp32-cs fork)
@@ -9,7 +9,7 @@
  * (at your option) any later version.
  *
  * Forked from Espressif's public "esp32" machine (hw/xtensa/esp32.c,
- * github.com/espressif/qemu, branch esp-develop) to add Circuit Simulator's
+ * github.com/espressif/qemu, branch esp-develop) to add SimulCraft's
  * shared-memory co-simulation device over the GPIO/IO_MUX/I2C0-1/HSPI/VSPI/
  * UART0-2/LEDC/RTCIO/SENS register windows. Everything else (DPORT, RTC_CNTL,
  * TIMG, EFUSE, RSA/SHA/AES, TWAI, RNG, SPI0/1 flash, RMT, PCNT, I2S, analog)
@@ -58,16 +58,16 @@
 
 /*
  * ---------------------------------------------------------------------------
- * Circuit Simulator co-simulation device.
+ * SimulCraft co-simulation device.
  *
  * Mirrors qemuArena_t from src/microsim/cores/qemu/qemudevice.h
- * (CircuitSimulator repo) byte-for-byte -- this struct is the wire format for a
- * raw shared memory mapping between this process and Circuit Simulator's, so
+ * (SimulCraft repo) byte-for-byte -- this struct is the wire format for a
+ * raw shared memory mapping between this process and SimulCraft's, so
  * its layout must never drift from that header without updating both sides
  * together.
  *
  * Protocol, as read off the consumer (qemudevice.cpp/qemumodule.cpp, both in
- * the CircuitSimulator repo -- there is no surviving QEMU-side implementation
+ * the SimulCraft repo -- there is no surviving QEMU-side implementation
  * to match, see the esp32-cs plan/memory for how this was derived):
  *   - regAddr is IOMEM-relative (absolute MMIO address minus DR_REG_DPORT_BASE,
  *     i.e. 0x3ff44000 -> 0x44000), not the raw guest physical address.
@@ -117,7 +117,7 @@ enum {
 };
 
 /* Matches the "-icount shift=4" this machine is always launched with
- * (Esp32::createArgs() in the CircuitSimulator repo) -- informational only, the
+ * (Esp32::createArgs() in the SimulCraft repo) -- informational only, the
  * current consumer doesn't read ps_per_inst back, but keep it honest. */
 #define ESP32CS_ICOUNT_SHIFT 4
 #define ESP32CS_IRQ_POLL_NS 100000
@@ -136,7 +136,7 @@ typedef struct Esp32CsCosim {
     uint64_t last_irq_level;
 } Esp32CsCosim;
 
-/* One QEMU process only ever drives one Circuit Simulator device, so a
+/* One QEMU process only ever drives one SimulCraft device, so a
  * single file-scope instance avoids threading a pointer through the
  * machine-init -> soc-realize -> MemoryRegionOps call chain via QOM. */
 static Esp32CsCosim esp32cs_cosim;
@@ -157,9 +157,9 @@ static bool esp32cs_cosim_attach(const char *shm_key, Error **errp)
 {
     if (!shm_key || !shm_key[0]) {
         error_setg(errp, "esp32-cs: the \"cosim-shm\" machine property is required "
-                   "(Circuit Simulator's Esp32::createArgs() always passes it -- "
+                   "(SimulCraft's Esp32::createArgs() always passes it -- "
                    "if you're running this machine by hand, pass the same shared "
-                   "memory key Circuit Simulator would)");
+                   "memory key SimulCraft would)");
         return false;
     }
 #ifdef _WIN32
@@ -746,7 +746,7 @@ static void esp32_soc_realize(DeviceState *dev, Error **errp)
     DeviceState* intmatrix_dev = DEVICE(&s->intmatrix);
     memory_region_add_subregion_overlap(dport_mem, ESP32_DPORT_PRO_INTMATRIX_BASE, sysbus_mmio_get_region(SYS_BUS_DEVICE(&s->intmatrix), 0), -1);
 
-    /* Circuit Simulator delivers IRQs to cosimulated peripherals through the
+    /* SimulCraft delivers IRQs to cosimulated peripherals through the
      * shared arena rather than a real device's own sysbus IRQ line, and
      * there's no doorbell for it (see the protocol note up top) -- poll. */
     esp32cs_start_irq_poll(intmatrix_dev);
@@ -797,7 +797,7 @@ static void esp32_soc_realize(DeviceState *dev, Error **errp)
     esp32_soc_add_periph_device(sys_mem, &s->aes, DR_REG_AES_BASE);
 
     qdev_realize(DEVICE(&s->ledc), &s->periph_bus, &error_fatal);
-    /* Circuit Simulator cosimulates LEDC (PWM -> circuit pins). */
+    /* SimulCraft cosimulates LEDC (PWM -> circuit pins). */
     esp32cs_add_cosim_window(sys_mem, "esp32cs.ledc", DR_REG_LEDC_BASE, 0x1000);
 
     qdev_realize(DEVICE(&s->rtc_cntl), &s->rtc_bus, &error_fatal);
@@ -815,14 +815,14 @@ static void esp32_soc_realize(DeviceState *dev, Error **errp)
     }
 
     qdev_realize(DEVICE(&s->gpio), &s->periph_bus, &error_fatal);
-    /* Circuit Simulator cosimulates GPIO -- forward through the cosim device
+    /* SimulCraft cosimulates GPIO -- forward through the cosim device
      * instead of mapping the real esp32_gpio register block. */
     esp32cs_add_cosim_window(sys_mem, "esp32cs.gpio", DR_REG_GPIO_BASE, 0x1000);
 
     for (int i = 0; i < ESP32_UART_COUNT; ++i) {
         const hwaddr uart_base[] = {DR_REG_UART_BASE, DR_REG_UART1_BASE, DR_REG_UART2_BASE};
         qdev_realize(DEVICE(&s->uart[i]), &s->periph_bus, &error_fatal);
-        /* Circuit Simulator cosimulates all 3 UARTs (serial monitor pins). */
+        /* SimulCraft cosimulates all 3 UARTs (serial monitor pins). */
         char uart_name[24];
         snprintf(uart_name, sizeof(uart_name), "esp32cs.uart%d", i);
         esp32cs_add_cosim_window(sys_mem, uart_name, uart_base[i], 0x1000);
@@ -872,7 +872,7 @@ static void esp32_soc_realize(DeviceState *dev, Error **errp)
             sysbus_connect_irq(SYS_BUS_DEVICE(&s->spi[i]), 0,
                                qdev_get_gpio_in(intmatrix_dev, ETS_SPI0_INTR_SOURCE + i));
         } else {
-            /* SPI2 (HSPI) / SPI3 (VSPI): user-facing, Circuit Simulator cosimulates these. */
+            /* SPI2 (HSPI) / SPI3 (VSPI): user-facing, SimulCraft cosimulates these. */
             char spi_name[24];
             snprintf(spi_name, sizeof(spi_name), "esp32cs.spi%d", i);
             esp32cs_add_cosim_window(sys_mem, spi_name, spi_base[i], 0x1000);
@@ -885,7 +885,7 @@ static void esp32_soc_realize(DeviceState *dev, Error **errp)
         };
         qdev_realize(DEVICE(&s->i2c[i]), &s->periph_bus, &error_fatal);
 
-        /* Circuit Simulator cosimulates both I2C controllers. */
+        /* SimulCraft cosimulates both I2C controllers. */
         char i2c_name[24];
         snprintf(i2c_name, sizeof(i2c_name), "esp32cs.i2c%d", i);
         esp32cs_add_cosim_window(sys_mem, i2c_name, i2c_base[i], 0x1000);
@@ -930,11 +930,11 @@ static void esp32_soc_realize(DeviceState *dev, Error **errp)
     memory_region_add_subregion_overlap(sys_mem, esp32_memmap[ESP32_MEMREGION_FRAMEBUF].base, &s->rgb.vram, 0);
 
     esp32_soc_add_unimp_device(sys_mem, "esp32.analog", DR_REG_ANA_BASE, 0x1000);
-    /* Circuit Simulator cosimulates RTCIO (DAC1/2 -> GPIO25/26) and SENS
+    /* SimulCraft cosimulates RTCIO (DAC1/2 -> GPIO25/26) and SENS
      * (SAR ADC1/2 -> circuit node voltages); upstream only had unimp stubs. */
     esp32cs_add_cosim_window(sys_mem, "esp32cs.rtcio", DR_REG_RTCIO_BASE, 0x400);
     esp32cs_add_cosim_window(sys_mem, "esp32cs.sens", DR_REG_SENS_BASE, 0x400);
-    /* Circuit Simulator cosimulates IO_MUX (pin function routing); upstream
+    /* SimulCraft cosimulates IO_MUX (pin function routing); upstream
      * only ever had an unimplemented-device stub here anyway. */
     esp32cs_add_cosim_window(sys_mem, "esp32cs.iomux", DR_REG_IO_MUX_BASE, 0x1000);
     esp32_soc_add_unimp_device(sys_mem, "esp32.hinf", DR_REG_HINF_BASE, 0x1000);
@@ -1112,7 +1112,7 @@ struct Esp32MachineState {
 
     Esp32SocState esp32;
     DeviceState *flash_dev;
-    char *cosim_shm; /* "cosim-shm" property: shared memory key from Circuit Simulator */
+    char *cosim_shm; /* "cosim-shm" property: shared memory key from SimulCraft */
 };
 #define TYPE_ESP32_MACHINE MACHINE_TYPE_NAME("esp32-cs")
 
@@ -1365,7 +1365,7 @@ static ram_addr_t esp32_fixup_ram_size(ram_addr_t requested_size)
 static void esp32_machine_class_init(ObjectClass *oc, void *data)
 {
     MachineClass *mc = MACHINE_CLASS(oc);
-    mc->desc = "Circuit Simulator ESP32 co-simulation machine";
+    mc->desc = "SimulCraft ESP32 co-simulation machine";
     mc->init = esp32_machine_init;
     mc->max_cpus = 2;
     mc->default_cpus = 2;
@@ -1374,7 +1374,7 @@ static void esp32_machine_class_init(ObjectClass *oc, void *data)
 
     object_class_property_add_str(oc, "cosim-shm", esp32cs_get_cosim_shm, esp32cs_set_cosim_shm);
     object_class_property_set_description(oc, "cosim-shm",
-        "Shared memory key for Circuit Simulator's co-simulation arena "
+        "Shared memory key for SimulCraft's co-simulation arena "
         "(qemuArena_t) -- required, passed by Esp32::createArgs()");
 }
 

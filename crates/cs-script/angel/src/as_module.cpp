@@ -932,7 +932,7 @@ int asCModule::GetGlobalVar( asUINT index, const char** out_name, const char** o
     return asSUCCESS;
 }
 
-// Circuit Simulator interface
+// SimulCraft interface
 int asCModule::getGlobalVarData( asUINT index, const char** name, const char** type ) {
     const asCGlobalProperty* prop = m_scriptGlobals.Get( index );
     if ( !prop )

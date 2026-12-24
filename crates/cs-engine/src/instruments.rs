@@ -1,5 +1,5 @@
 //! Live instruments: probes, meters, oscilloscope and logic-analyzer capture.
-//! No Qt. Display traces are `PlotBuffer`s drawn by the Rust screen painters.
+//! Display traces are `PlotBuffer`s drawn by the Rust screen painters.
 
 use rustc_hash::FxHashMap;
 
@@ -653,7 +653,7 @@ impl ScopeSampler {
             .collect();
 
         let mut out = String::new();
-        let _ = writeln!(out, "$version\n   CircuitSimulator\n$end");
+        let _ = writeln!(out, "$version\n   SimulCraft\n$end");
         let _ = writeln!(out, "$timescale\n   {timescale}\n$end");
         let _ = writeln!(out, "$scope module logic_analyzer $end");
         for (_, code, name) in &active {

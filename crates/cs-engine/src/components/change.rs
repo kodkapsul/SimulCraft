@@ -1,16 +1,15 @@
 //! Mutation result merged into canvas [`crate::canvas::Change`].
 
-/// How the QML view should refresh after a component mutation.
+/// How the UI should refresh after a component mutation.
 ///
-/// Pixel invalidation is `DirtySet` (rasters_item). `Change.items` is the
-/// QML `CircuitCanvas.items` JSON model and must not be set for knobs,
-/// live holds, or sim paint — that serializes every component on each event.
+/// Pixel invalidation is `DirtySet` (rasters_item). `Change.items` marks a full
+/// item refresh and must not be set for high-frequency live updates.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ViewUpdate {
     None,
     /// Dirty-region raster only. Knobs, live holds, high-frequency values.
     Raster,
-    /// Rebuild the QML items model (place/delete, selection, structural, dialog).
+    /// Replace the UI item model (place/delete, selection, structural, dialog).
     #[default]
     ReplaceItem,
     /// Same raster-only contract as [`Self::Raster`].
@@ -22,7 +21,7 @@ impl ViewUpdate {
         !matches!(self, Self::None)
     }
 
-    pub fn rebuilds_qml_item(self) -> bool {
+    pub fn replaces_item(self) -> bool {
         matches!(self, Self::ReplaceItem)
     }
 
@@ -31,8 +30,8 @@ impl ViewUpdate {
     }
 }
 
-/// Flags for one component mutation. Canvas maps these onto `items` / `props`
-/// / `history` (QML `modified`) / sim patch so callers cannot drop a side.
+/// Flags for one component mutation. Canvas maps these onto item/property
+/// refreshes, history, and simulation patches.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ComponentChange {
     pub uid: String,
@@ -73,7 +72,7 @@ impl ComponentChange {
     }
 
     /// High-frequency persisted value (knob, wiper, joystick). Raster + sim;
-    /// no QML items rebuild and no undo snapshot per event.
+    /// no full item refresh and no undo snapshot per event.
     pub fn continuous(uid: impl Into<String>) -> Self {
         Self {
             uid: uid.into(),
@@ -132,7 +131,7 @@ mod tests {
         assert!(!c.saved && !c.undo);
         assert!(c.sim);
         assert!(c.view.rasters_item());
-        assert!(!c.view.rebuilds_qml_item());
+        assert!(!c.view.replaces_item());
     }
 
     #[test]
@@ -140,14 +139,14 @@ mod tests {
         let c = ComponentChange::continuous("VoltSource-1");
         assert!(c.saved && c.sim && !c.undo);
         assert!(c.view.rasters_item());
-        assert!(!c.view.rebuilds_qml_item());
+        assert!(!c.view.replaces_item());
     }
 
     #[test]
     fn fields_do_not_rebuild_qml_items() {
         let c = ComponentChange::document("Meter-1").with_fields(&["reading"]);
         assert!(c.view.rasters_item());
-        assert!(!c.view.rebuilds_qml_item());
+        assert!(!c.view.replaces_item());
     }
 
     #[test]

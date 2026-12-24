@@ -287,7 +287,7 @@ fn test_live_esp32_qemu_breakpoint() {
         return;
     };
     let build_dir = PathBuf::from(local_app_data)
-        .join("CircuitSimulator/arduino_build/19df039f70e9ea28_esp32.esp32.esp32doit-devkit-v1");
+        .join("SimulCraft/arduino_build/19df039f70e9ea28_esp32.esp32.esp32doit-devkit-v1");
     let elf_path = build_dir.join("esp32_uart.ino.elf");
     let merged_bin = build_dir.join("esp32_uart.ino.merged.bin");
     if !elf_path.is_file() || !merged_bin.is_file() {

@@ -1,4 +1,4 @@
-//! Unified Logging System for Circuit Simulator.
+//! Unified Logging System for SimulCraft.
 //!
 //! Provides three categories of logging:
 //! 1. `Default` (General application events, lifecycle, CLI output, export, settings)

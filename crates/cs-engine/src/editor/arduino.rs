@@ -1433,7 +1433,7 @@ pub fn resolve_arduino_build_dir(file_path: &str, fqbn: &str) -> PathBuf {
     let fqbn_dots = fqbn.replace(':', ".");
     let base = dirs::cache_dir()
         .unwrap_or_else(std::env::temp_dir)
-        .join("CircuitSimulator")
+        .join("SimulCraft")
         .join("arduino_build");
     base.join(format!("{hash}_{fqbn_dots}"))
 }

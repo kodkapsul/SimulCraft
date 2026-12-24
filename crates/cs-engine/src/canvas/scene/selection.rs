@@ -222,7 +222,7 @@ impl Scene {
         false
     }
 
-    /// C++ rubber band: `Qt::IntersectsItemShape` / `ReplaceSelection`.
+    /// Select every item intersecting the supplied screen rectangle.
     pub fn select_intersecting(&mut self, band: Rect) -> bool {
         let band = band.normalized();
         let mut changed = false;

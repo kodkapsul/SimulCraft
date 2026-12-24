@@ -71,7 +71,7 @@ pub fn qemu_search_dirs() -> Vec<std::path::PathBuf> {
         }
     }
     if let Some(data) = dirs::data_dir() {
-        let root = data.join("Circuit Simulator");
+        let root = data.join("SimulCraft");
         dirs.push(root.join("data/bin"));
         dirs.push(root.join("data"));
         dirs.push(root);

@@ -114,16 +114,16 @@ fn parse_rest(args: &[String]) -> Cli {
 }
 
 pub fn help_text() -> &'static str {
-    "Circuit Simulator
+    "SimulCraft
 
 Usage:
-  circuitsimulator [file]
-  circuitsimulator -nogui -runcirc <circuit.circ1>
-  circuitsimulator -nogui -test <folder>
-  circuitsimulator -h
+  simulcraft [file]
+  simulcraft -nogui -runcirc <circuit.circ1>
+  simulcraft -nogui -test <folder>
+  simulcraft -h
 
 Options:
-  -nogui              Run without the QML shell
+  -nogui              Run without the desktop shell
   -runcirc <file>     Load a circuit, power on, run until interrupted
   -test <folder>      Batch-test every circuit file under folder
   -noproject          Ignored (no last-project restore yet)

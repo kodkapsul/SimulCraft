@@ -1,5 +1,5 @@
 //! Disk-change file watcher. C++ `FileWatcher`: stamp, settle, acknowledge.
-//! Uses polling (stat + hash) instead of inotify/FSEvents since cs-engine is Qt-free.
+//! Uses polling (stat + hash) instead of platform-specific file notifications.
 
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};

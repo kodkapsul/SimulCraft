@@ -31,7 +31,7 @@ impl Circuit {
     pub fn spice_netlist(&mut self) -> Result<String, Error> {
         self.ensure_nets();
         let (devs, skipped) = self.devices();
-        let mut out = String::from("* Circuit Simulator SPICE netlist\n* Ground nets are node 0\n");
+        let mut out = String::from("* SimulCraft SPICE netlist\n* Ground nets are node 0\n");
         for id in skipped {
             out.push_str(&format!("* skipped {id}\n"));
         }
@@ -91,7 +91,7 @@ impl Circuit {
             nets.push_str("    )\n");
         }
         Ok(format!(
-            "(export (version \"D\")\n  (design\n    (source \"Circuit Simulator\")\n    (date \"\")\n    (tool \"Circuit Simulator\"))\n  (components\n{comps}  )\n  (nets\n{nets}  ))\n"
+            "(export (version \"D\")\n  (design\n    (source \"SimulCraft\")\n    (date \"\")\n    (tool \"SimulCraft\"))\n  (components\n{comps}  )\n  (nets\n{nets}  ))\n"
         ))
     }
 

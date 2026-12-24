@@ -35,7 +35,7 @@ fn is_active_user_comps_dir(comps_dir: &Path) -> bool {
         return true;
     }
     if let Some(data) = dirs::data_dir() {
-        if comps_dir == data.join("Circuit Simulator").join("components") {
+        if comps_dir == data.join("SimulCraft").join("components") {
             return true;
         }
     }
@@ -596,7 +596,7 @@ Analog; Analog components.; Analog.zip; 2507102250
         let mut zip_data = Vec::new();
 
         let filename = b"test/hello.txt";
-        let content = b"Hello, Circuit Simulator!";
+        let content = b"Hello, SimulCraft!";
 
         // Local header
         let local_header_offset = zip_data.len() as u32;
@@ -655,7 +655,7 @@ Analog; Analog components.; Analog.zip; 2507102250
         let target_file = tmp_dir.join("test/hello.txt");
         assert!(target_file.exists());
         let read_content = fs::read_to_string(&target_file).unwrap();
-        assert_eq!(read_content, "Hello, Circuit Simulator!");
+        assert_eq!(read_content, "Hello, SimulCraft!");
 
         let _ = fs::remove_dir_all(&tmp_dir);
     }

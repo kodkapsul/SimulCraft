@@ -14,12 +14,12 @@ pub const BUTTON_LEFT: u32 = 1;
 pub const BUTTON_RIGHT: u32 = 2;
 pub const BUTTON_MIDDLE: u32 = 4;
 
-/// Qt keyboard modifiers.
+/// Keyboard modifier bit masks used by the canvas input API.
 pub const MOD_SHIFT: u32 = 0x0200_0000;
 pub const MOD_CTRL: u32 = 0x0400_0000;
 pub const MOD_ALT: u32 = 0x0800_0000;
 
-/// Qt key codes used by the canvas.
+/// Key codes used by the canvas input API.
 pub const KEY_ESCAPE: i32 = 0x0100_0000;
 pub const KEY_BACKSPACE: i32 = 0x0100_0003;
 pub const KEY_DELETE: i32 = 0x0100_0007;
@@ -43,7 +43,7 @@ pub const KEY_X: i32 = 0x58;
 pub const KEY_Y: i32 = 0x59;
 pub const KEY_Z: i32 = 0x5a;
 
-/// Qt `MetaModifier` (Command on macOS).
+/// Meta modifier (Command on macOS).
 pub const MOD_META: u32 = 0x1000_0000;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -83,7 +83,7 @@ pub struct Change {
     pub center: bool,
     pub viewport: bool,
     pub band: bool,
-    /// QML `CircuitCanvas.items` JSON / selection notify. Not pixel invalidation.
+    /// Full item/selection refresh, distinct from pixel invalidation.
     pub items: bool,
     pub wires: bool,
     pub cursor: bool,
@@ -91,9 +91,7 @@ pub struct Change {
     pub anim: bool,
     pub history: bool,
     pub props: bool,
-    /// Lightweight property-value refresh (e.g. during live resize drag):
-    /// notifies QML `propsChanged` so docked/floating property editors update
-    /// in place without rebuilding device/MCU/subcircuit lists.
+    /// Lightweight property-value refresh for live edits.
     pub prop_values: bool,
     pub open_props: bool,
     pub plots: bool,
@@ -144,20 +142,18 @@ impl Change {
         }
     }
 
-    /// Map a component mutation onto canvas flags. `history` notifies QML
-    /// `CircuitCanvas.modified` (`to_circ1` vs `saved_circ1` remains the bool).
-    /// `items` is the QML items JSON model, not DirtySet raster.
+    /// Map a component mutation onto canvas refresh flags.
     pub fn from_component(cc: &ComponentChange) -> Self {
         Self {
-            items: cc.view.rebuilds_qml_item(),
+            items: cc.view.replaces_item(),
             wires: cc.structural,
             history: cc.undo,
-            props: cc.saved && cc.view.rebuilds_qml_item(),
+            props: cc.saved && cc.view.replaces_item(),
             ..Self::default()
         }
     }
 
-    pub(crate) fn without_qml_model(mut self) -> Self {
+    pub(crate) fn without_item_model(mut self) -> Self {
         self.items = false;
         self.wires = false;
         self

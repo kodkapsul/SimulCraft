@@ -1006,7 +1006,7 @@ pub fn resolve_firmware(dir: Option<&Path>, program: &str) -> Option<PathBuf> {
     Some(path)
 }
 
-/// Source extensions Circuit Simulator can compile, in the order a firmware file is most likely
+/// Source extensions SimulCraft can compile, in the order a firmware file is most likely
 /// to have come from one (matching C++ `Chip::sourceExts`).
 pub const SOURCE_EXTENSIONS: &[&str] = &["ino", "pde", "cpp", "c", "S", "asm", "gcb", "bas"];
 

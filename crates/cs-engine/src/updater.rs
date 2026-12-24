@@ -1,6 +1,6 @@
 //! GitHub Release update checker, build-kind detector, and asset downloader.
 //!
-//! Queries the GitHub REST API (`/repos/velitasali/CircuitSimulator/releases/latest`),
+//! Queries the GitHub REST API (`/repos/kodkapsul/SimulCraft/releases/latest`),
 //! compares semantic versions, detects the active installation format
 //! (Windows Inno Setup installer vs. portable archive, Linux AppImage vs. Debian
 //! package, macOS disk image), and downloads the matching release asset.
@@ -22,17 +22,17 @@ use crate::i18n;
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 /// GitHub repository slug (`owner/repo`).
-pub const GITHUB_REPO: &str = "velitasali/CircuitSimulator";
+pub const GITHUB_REPO: &str = "kodkapsul/SimulCraft";
 
 /// Public HTML page for the GitHub repository.
-pub const GITHUB_REPO_URL: &str = "https://github.com/velitasali/CircuitSimulator";
+pub const GITHUB_REPO_URL: &str = "https://github.com/kodkapsul/SimulCraft";
 
 /// GitHub REST API endpoint for the latest published release.
 pub const GITHUB_LATEST_RELEASE_API: &str =
-    "https://api.github.com/repos/velitasali/CircuitSimulator/releases/latest";
+    "https://api.github.com/repos/kodkapsul/SimulCraft/releases/latest";
 
 /// Public HTML page listing all GitHub releases.
-pub const GITHUB_RELEASES_PAGE: &str = "https://github.com/velitasali/CircuitSimulator/releases";
+pub const GITHUB_RELEASES_PAGE: &str = "https://github.com/kodkapsul/SimulCraft/releases";
 
 /// Compiled application version from workspace `Cargo.toml`.
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -60,7 +60,7 @@ pub enum BuildKind {
 }
 
 impl BuildKind {
-    /// Stable identifier string exposed to QML.
+    /// Stable identifier string exposed to the desktop interface.
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::WindowsInstaller => "windows-installer",
@@ -204,11 +204,11 @@ pub fn detect_build_kind_with(
             }
             if let Some(exe) = exe_path {
                 let s = exe.to_string_lossy();
-                if s.starts_with("/opt/circuitsimulator") || s.starts_with("/usr/") {
+                if s.starts_with("/opt/simulcraft") || s.starts_with("/usr/") {
                     return BuildKind::LinuxDeb;
                 }
             }
-            if Path::new("/var/lib/dpkg/info/circuitsimulator.list").is_file() {
+            if Path::new("/var/lib/dpkg/info/simulcraft.list").is_file() {
                 return BuildKind::LinuxDeb;
             }
             BuildKind::LinuxAppImage
@@ -435,7 +435,7 @@ pub fn parse_github_release(json_str: &str) -> Result<ReleaseInfo, String> {
 
 /// Fetches the latest GitHub release information from the GitHub REST API.
 pub fn fetch_latest_release() -> Result<ReleaseInfo, String> {
-    let user_agent = format!("User-Agent: CircuitSimulator/{CURRENT_VERSION}");
+    let user_agent = format!("User-Agent: SimulCraft/{CURRENT_VERSION}");
     let mut cmd = Command::new("curl");
     cmd.arg("-sSL")
         .arg("--max-time")
@@ -475,7 +475,7 @@ pub fn default_download_dir() -> PathBuf {
     {
         return dir;
     }
-    let fallback = env::temp_dir().join("CircuitSimulator-Updates");
+    let fallback = env::temp_dir().join("SimulCraft-Updates");
     let _ = fs::create_dir_all(&fallback);
     fallback
 }
@@ -504,7 +504,7 @@ pub fn download_release_asset(
     let part_path = dest_dir.join(format!("{safe_name}.part"));
     let _ = fs::remove_file(&part_path);
 
-    let user_agent = format!("User-Agent: CircuitSimulator/{CURRENT_VERSION}");
+    let user_agent = format!("User-Agent: SimulCraft/{CURRENT_VERSION}");
     let mut cmd = Command::new("curl");
     cmd.arg("-fSL")
         .arg("--max-time")
@@ -583,45 +583,45 @@ mod tests {
 
     const SAMPLE_RELEASE_JSON: &str = r###"{
         "tag_name": "0.1.6",
-        "name": "Circuit Simulator 0.1.6",
+        "name": "SimulCraft 0.1.6",
         "body": "## What's Changed\r\n- Added GitHub update checker\r\n- Improved schematic rendering",
-        "html_url": "https://github.com/velitasali/CircuitSimulator/releases/tag/0.1.6",
+        "html_url": "https://github.com/kodkapsul/SimulCraft/releases/tag/0.1.6",
         "published_at": "2026-11-23T10:00:00Z",
         "prerelease": false,
         "assets": [
             {
-                "name": "CircuitSimulator-x86_64.AppImage",
-                "browser_download_url": "https://github.com/velitasali/CircuitSimulator/releases/download/0.1.6/CircuitSimulator-x86_64.AppImage",
+                "name": "SimulCraft-x86_64.AppImage",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-x86_64.AppImage",
                 "size": 45088768
             },
             {
-                "name": "circuitsimulator_0.1.6_amd64.deb",
-                "browser_download_url": "https://github.com/velitasali/CircuitSimulator/releases/download/0.1.6/circuitsimulator_0.1.6_amd64.deb",
+                "name": "simulcraft_0.1.6_amd64.deb",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/simulcraft_0.1.6_amd64.deb",
                 "size": 31457280
             },
             {
-                "name": "CircuitSimulator-setup.exe",
-                "browser_download_url": "https://github.com/velitasali/CircuitSimulator/releases/download/0.1.6/CircuitSimulator-setup.exe",
+                "name": "SimulCraft-setup.exe",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-setup.exe",
                 "size": 26214400
             },
             {
-                "name": "CircuitSimulator-windows-x86_64.zip",
-                "browser_download_url": "https://github.com/velitasali/CircuitSimulator/releases/download/0.1.6/CircuitSimulator-windows-x86_64.zip",
+                "name": "SimulCraft-windows-x86_64.zip",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-windows-x86_64.zip",
                 "size": 36700160
             },
             {
-                "name": "CircuitSimulator-Public.cer",
-                "browser_download_url": "https://github.com/velitasali/CircuitSimulator/releases/download/0.1.6/CircuitSimulator-Public.cer",
+                "name": "SimulCraft-Public.cer",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-Public.cer",
                 "size": 1024
             },
             {
-                "name": "CircuitSimulator-macos.dmg",
-                "browser_download_url": "https://github.com/velitasali/CircuitSimulator/releases/download/0.1.6/CircuitSimulator-macos.dmg",
+                "name": "SimulCraft-macos.dmg",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-macos.dmg",
                 "size": 39845888
             },
             {
                 "name": "SHA256SUMS.txt",
-                "browser_download_url": "https://github.com/velitasali/CircuitSimulator/releases/download/0.1.6/SHA256SUMS.txt",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SHA256SUMS.txt",
                 "size": 512
             }
         ]
@@ -646,33 +646,27 @@ mod tests {
         assert_eq!(info.version, "0.1.6");
         assert_eq!(info.published_at, "2026-11-23");
         assert!(!info.prerelease);
-        // SHA256SUMS.txt and CircuitSimulator-Public.cer must be excluded.
+        // SHA256SUMS.txt and SimulCraft-Public.cer must be excluded.
         assert_eq!(info.assets.len(), 5);
 
         let win_installer_first = info.assets_for_os("windows", BuildKind::WindowsInstaller);
         assert_eq!(win_installer_first.len(), 2);
-        assert_eq!(win_installer_first[0].name, "CircuitSimulator-setup.exe");
-        assert_eq!(
-            win_installer_first[1].name,
-            "CircuitSimulator-windows-x86_64.zip"
-        );
+        assert_eq!(win_installer_first[0].name, "SimulCraft-setup.exe");
+        assert_eq!(win_installer_first[1].name, "SimulCraft-windows-x86_64.zip");
 
         let win_portable_first = info.assets_for_os("windows", BuildKind::WindowsPortable);
         assert_eq!(win_portable_first.len(), 2);
-        assert_eq!(
-            win_portable_first[0].name,
-            "CircuitSimulator-windows-x86_64.zip"
-        );
-        assert_eq!(win_portable_first[1].name, "CircuitSimulator-setup.exe");
+        assert_eq!(win_portable_first[0].name, "SimulCraft-windows-x86_64.zip");
+        assert_eq!(win_portable_first[1].name, "SimulCraft-setup.exe");
 
         let linux_deb_first = info.assets_for_os("linux", BuildKind::LinuxDeb);
         assert_eq!(linux_deb_first.len(), 2);
-        assert_eq!(linux_deb_first[0].name, "circuitsimulator_0.1.6_amd64.deb");
-        assert_eq!(linux_deb_first[1].name, "CircuitSimulator-x86_64.AppImage");
+        assert_eq!(linux_deb_first[0].name, "simulcraft_0.1.6_amd64.deb");
+        assert_eq!(linux_deb_first[1].name, "SimulCraft-x86_64.AppImage");
 
         let macos_assets = info.assets_for_os("macos", BuildKind::MacOsDmg);
         assert_eq!(macos_assets.len(), 1);
-        assert_eq!(macos_assets[0].name, "CircuitSimulator-macos.dmg");
+        assert_eq!(macos_assets[0].name, "SimulCraft-macos.dmg");
     }
 
     #[test]
@@ -685,7 +679,7 @@ mod tests {
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(&tmp).unwrap();
 
-        let fake_exe = tmp.join("circuitsimulator.exe");
+        let fake_exe = tmp.join("simulcraft.exe");
         fs::write(&fake_exe, b"").unwrap();
 
         // Without unins000.exe -> WindowsPortable
@@ -707,17 +701,17 @@ mod tests {
         assert_eq!(
             detect_build_kind_with(
                 "linux",
-                Some(Path::new("/tmp/.mount_CS/usr/bin/circuitsimulator")),
-                Some("/home/user/CircuitSimulator-x86_64.AppImage")
+                Some(Path::new("/tmp/.mount_CS/usr/bin/simulcraft")),
+                Some("/home/user/SimulCraft-x86_64.AppImage")
             ),
             BuildKind::LinuxAppImage
         );
 
-        // Linux under /opt/circuitsimulator without APPIMAGE -> LinuxDeb
+        // Linux under /opt/simulcraft without APPIMAGE -> LinuxDeb
         assert_eq!(
             detect_build_kind_with(
                 "linux",
-                Some(Path::new("/opt/circuitsimulator/usr/bin/circuitsimulator")),
+                Some(Path::new("/opt/simulcraft/usr/bin/simulcraft")),
                 None
             ),
             BuildKind::LinuxDeb
@@ -728,7 +722,7 @@ mod tests {
             detect_build_kind_with(
                 "macos",
                 Some(Path::new(
-                    "/Applications/Circuit Simulator.app/Contents/MacOS/circuitsimulator"
+                    "/Applications/SimulCraft.app/Contents/MacOS/simulcraft"
                 )),
                 None
             ),

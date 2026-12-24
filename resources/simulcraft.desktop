@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=SimulCraft
+GenericName=SimulCraft
+Comment=Electronic SimulCraft Software
+Exec=simulcraft %F
+Icon=simulcraft.png
+Terminal=false
+Type=Application
+Categories=Education;Electronics;
+MimeType=application/x-simulcraft-circuit;

@@ -1,5 +1,4 @@
-//! Host audio output. Sample generation matches C++ `AudioOut::runEvent`;
-//! playback is `cpal` (not Qt Multimedia). Catalog drawing stays last.
+//! Host audio output. Sample generation is event-driven and playback uses `cpal`.
 
 #[cfg(feature = "native-audio")]
 use std::collections::VecDeque;
@@ -11,7 +10,7 @@ use std::sync::{Arc, Mutex};
 #[cfg(feature = "native-audio")]
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 
-/// C++ Qt6 `AudioOut` format.
+/// Audio output sample rate.
 pub const SAMPLE_RATE: u32 = 44_100;
 /// C++ `m_dataSize = 8000` bytes / 2 = 4000 samples.
 pub const CHUNK_SAMPLES: usize = 4000;

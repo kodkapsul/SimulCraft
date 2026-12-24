@@ -1,7 +1,7 @@
-//! Circuit canvas: scene + hit-test + viewport. No Qt.
+//! Circuit canvas: scene + hit-test + viewport.
 //!
 //! Input is item-coordinate mouse/wheel matching `CircuitCanvas`.
-//! QML draws from the scene snapshot; this module owns selection, wires, and
+//! The UI draws from the scene snapshot; this module owns selection, wires, and
 //! the viewport transform.
 
 pub(crate) mod board_layout;

@@ -238,7 +238,7 @@ impl Canvas {
         if spec.sim {
             if spec.structural {
                 c.merge(self.refresh_sim());
-            } else if spec.view.rebuilds_qml_item() {
+            } else if spec.view.replaces_item() {
                 c.merge(self.refresh_sim_component(&spec.uid));
             } else {
                 self.merge_sim_raster(&mut c, &spec.uid);
@@ -246,14 +246,14 @@ impl Canvas {
         }
         let dialog_open = self.prop_uid.as_deref() == Some(spec.uid.as_str())
             || self.open_prop_uids.iter().any(|id| id == &spec.uid);
-        if dialog_open || (spec.saved && spec.view.rebuilds_qml_item()) {
+        if dialog_open || (spec.saved && spec.view.replaces_item()) {
             c.merge(self.refresh_props());
         }
         c
     }
 
     pub(crate) fn merge_sim_raster(&mut self, c: &mut Change, uid: &str) {
-        c.merge(self.refresh_sim_component(uid).without_qml_model());
+        c.merge(self.refresh_sim_component(uid).without_item_model());
     }
 
     pub(crate) fn commit_pending(&mut self) -> bool {

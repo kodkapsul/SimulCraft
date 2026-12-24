@@ -195,7 +195,7 @@ fn test_canvas_interactive_manipulations() {
     let ch = canvas.wheel(0.0, 0.0, 0.0, 120.0, view_pt.x, view_pt.y, 0);
     assert!(
         !ch.items,
-        "Wheel on a source must not rebuild the QML items model"
+        "Wheel on a source must not rebuild the UI item model"
     );
     assert!(
         canvas.take_dirty().items.contains("VoltSource-1"),
@@ -2168,7 +2168,7 @@ fn test_add_all_components_type_id_coverage() {
 }
 
 #[test]
-fn test_mcu_item_properties_for_qml() {
+fn test_mcu_item_properties_for_ui() {
     let mut canvas = Canvas::default();
     canvas.add_all_components();
     let items = canvas.scene().items();

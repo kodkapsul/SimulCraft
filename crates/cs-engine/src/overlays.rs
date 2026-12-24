@@ -1,6 +1,6 @@
 //! 4-corner overlay layout engine, drag/resize gestures, and config persistence.
 //!
-//! Pure geometry (no Qt). Five independent overlays (`components`, `files`,
+//! Five independent geometry overlays (`components`, `files`,
 //! `editor`, `simLog`, `compLog`) can each be assigned to any of the four
 //! corners (`tl`, `bl`, `tr`, `br`) and toggled individually between hover mode
 //! (floating with shadow) and pinned / always-visible mode (docked flush with

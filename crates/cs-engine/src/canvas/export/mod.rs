@@ -1,4 +1,4 @@
-//! PNG / JPEG / BMP / SVG from the canvas scene. No Qt.
+//! PNG / JPEG / BMP / SVG from the canvas scene.
 //!
 //! Raster formats record the same Vello scene as the window and read the
 //! frame back. SVG stays vectors.

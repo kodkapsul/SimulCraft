@@ -188,7 +188,7 @@ fn test_touchpad_mouse_interaction_on_circuit_view() {
 
     assert!(
         !ch_press.items,
-        "live touch must not rebuild the QML items model"
+        "live touch must not rebuild the UI item model"
     );
     assert_eq!(
         canvas.scene().item_by_id("TouchPad-1").unwrap().x_pos(),

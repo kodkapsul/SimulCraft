@@ -122,10 +122,12 @@ impl Scene {
     }
 
     pub fn is_pin_inverted(&self, pin_id: &str) -> bool {
-        let default_inv = if let Some(inverted) = self.default_sim_pin_inversion(pin_id) {
-            inverted
-        } else if let Some((it, local)) = self.find_item_for_pin(pin_id) {
-            it.kind.is_pin_default_inverted(local)
+        let item_default = self
+            .find_item_for_pin(pin_id)
+            .is_some_and(|(it, local)| it.kind.is_pin_default_inverted(local));
+        let default_inv = if item_default || self.default_sim_pin_inversion(pin_id).unwrap_or(false)
+        {
+            true
         } else if let Some((item_id, local)) = pin_id.rsplit_once('-') {
             self.item_by_id(item_id)
                 .map(|it| it.kind.is_pin_default_inverted(local))

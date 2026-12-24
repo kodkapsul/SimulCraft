@@ -707,7 +707,7 @@ impl LspClient {
             "params": {
                 "processId": pid,
                 "rootUri": root_uri,
-                "clientInfo": { "name": "Circuit Simulator" },
+                "clientInfo": { "name": "SimulCraft" },
                 "initializationOptions": {
                     "fallbackFlags": ["-x", "c++", "-std=gnu++17"]
                 },

@@ -1,15 +1,14 @@
 [workspace]
 resolver = "3"
-members = ["crates/cs-app", "crates/cs-engine", "crates/cs-egui", "crates/cs-mcu", "crates/cs-qemu", "crates/cs-script"]
+members = ["crates/cs-engine", "crates/simulcraft", "crates/cs-mcu", "crates/cs-qemu", "crates/cs-script"]
 
 [workspace.package]
 version = "0.1.15"
 edition = "2024"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/velitasali/CircuitSimulator"
+repository = "https://github.com/kodkapsul/SimulCraft"
 
 [workspace.dependencies]
-qtbridge = { version = "0.2", features = ["serde_json"] }
 serde_json = "1"
 
 [profile.release]

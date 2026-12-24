@@ -1,5 +1,4 @@
-//! Qt Linguist `.ts` catalog. `QApp` has no `QTranslator`; chrome looks up
-//! source strings here.
+//! XML translation catalog loaded by the Rust desktop interface.
 
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
@@ -7,11 +6,11 @@ use std::sync::{Mutex, OnceLock};
 const TS: &[(&str, &str)] = &[
     (
         "en",
-        include_str!("../../../resources/translations/circuitsimulator_en.ts"),
+        include_str!("../../../resources/translations/simulcraft_en.ts"),
     ),
     (
         "tr",
-        include_str!("../../../resources/translations/circuitsimulator_tr.ts"),
+        include_str!("../../../resources/translations/simulcraft_tr.ts"),
     ),
 ];
 
@@ -199,21 +198,6 @@ mod tests {
         set_locale("en");
         assert_eq!(tr("Running"), "Running");
         assert_eq!(tr("NonLinear Not Converging"), "NonLinear Not Converging");
-    }
-
-    #[test]
-    fn turkish_qt_license() {
-        let _guard = TEST_LOCK.lock().unwrap();
-        set_locale("tr");
-        assert_eq!(
-            tr("Qt is licensed under the GNU LGPL version 3."),
-            "Qt, GNU LGPL sürüm 3 kapsamında lisanslanmıştır."
-        );
-        set_locale("en");
-        assert_eq!(
-            tr("Qt is licensed under the GNU LGPL version 3."),
-            "Qt is licensed under the GNU LGPL version 3."
-        );
     }
 
     #[test]

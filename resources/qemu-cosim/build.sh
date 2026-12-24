@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds qemu-system-xtensa with the "esp32-cs" machine (Circuit Simulator's
+# Builds qemu-system-xtensa with the "esp32-cs" machine (SimulCraft's
 # co-simulation fork of Espressif's public "esp32" machine) for the host
 # platform. Clones espressif/qemu at a pinned commit, overlays this
 # directory's patch/ tree, configures for xtensa-softmmu only, and builds.

@@ -3065,7 +3065,7 @@ fn ensure_esp32_efuse(firmware: &Path) -> Result<PathBuf, String> {
     if let Some(p) = find_data_path("esp32/esp32.efuse") {
         return Ok(p);
     }
-    let tmp = std::env::temp_dir().join("circuitsimulator-esp32.efuse");
+    let tmp = std::env::temp_dir().join("simulcraft-esp32.efuse");
     if !tmp.is_file() {
         std::fs::write(&tmp, [0u8; 1024])
             .map_err(|e| format!("could not create blank eFuse image: {e}"))?;
@@ -3095,7 +3095,7 @@ pub fn check_flash_image(bytes: &[u8]) -> Result<(), String> {
         {
             if magic0 == ESP32_IMAGE_HEADER_MAGIC {
                 return Err(format!(
-                    "This firmware is built for {}, which places its bootloader at 0x0. Circuit Simulator emulates the original ESP32, whose ROM boots from 0x1000, so this image can only reset-loop reporting an invalid header.",
+                    "This firmware is built for {}, which places its bootloader at 0x0. SimulCraft emulates the original ESP32, whose ROM boots from 0x1000, so this image can only reset-loop reporting an invalid header.",
                     chip_name(chip0)
                 ));
             }
@@ -3108,7 +3108,7 @@ pub fn check_flash_image(bytes: &[u8]) -> Result<(), String> {
         return Ok(());
     }
     Err(format!(
-        "This firmware is built for {}. Circuit Simulator only emulates the original ESP32.",
+        "This firmware is built for {}. SimulCraft only emulates the original ESP32.",
         chip_name(chip)
     ))
 }

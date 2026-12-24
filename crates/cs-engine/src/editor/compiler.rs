@@ -97,8 +97,7 @@ pub struct CompileCtx {
     pub fqbn: String,
 }
 
-/// Live compiler output and the finished result. C++ `Compiler::waitForProcess`
-/// pumped the Qt event loop; we stream from a worker thread instead.
+/// Live compiler output and the finished result streamed from a worker thread.
 #[derive(Debug)]
 pub enum CompileEvent {
     Log(String),
@@ -1126,10 +1125,7 @@ pub fn load_compilers(settings: &AppSettings) -> BTreeMap<String, CompilerSpec> 
         dirs.push(u.join("codeeditor/compilers/assemblers"));
     }
     if let Some(data) = dirs::data_dir() {
-        let root = data
-            .join("Circuit Simulator")
-            .join("data")
-            .join("codeeditor");
+        let root = data.join("SimulCraft").join("data").join("codeeditor");
         dirs.push(root.join("compilers/compilers"));
         dirs.push(root.join("compilers/assemblers"));
     }
@@ -1177,7 +1173,7 @@ pub fn compiler_names(map: &BTreeMap<String, CompilerSpec>) -> Vec<String> {
 mod tests {
     use super::*;
 
-    const AVR: &str = r#"<!DOCTYPE CircuitSimulator>
+    const AVR: &str = r#"<!DOCTYPE SimulCraft>
 <compiler name="Avrgcc" type="avrgcc" buildPath="build_$fileName" >
     <step
         command="avr-gcc"

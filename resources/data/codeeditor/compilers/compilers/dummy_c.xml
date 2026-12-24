@@ -1,4 +1,4 @@
-<!DOCTYPE CircuitSimulator>
+<!DOCTYPE SimulCraft>
 
 <compiler name="Dummy C" type="c10" buildPath="build" >
     <step 

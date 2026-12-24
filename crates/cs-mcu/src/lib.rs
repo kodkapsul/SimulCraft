@@ -3,7 +3,7 @@
 //! timers, OC / PWM / IC, PIC CCP PWM, Tinyx5 T1 PWM1A/B, USART TX/RX,
 //! scripted `<usart>`/`<spi>`/`<twi>` + `script` attrs, 8051 EA/ALE/PSEN bus
 //! and MOVX XRAM, 6502 / Z80 address / data bus GPIO.
-//! No Qt. [`Thumb`] and [`Rv32`] are standalone interpreters and are not
+//! [`Thumb`] and [`Rv32`] are standalone interpreters and are not
 //! attached to a schematic device. QEMU devices come after this core.
 //!
 //! Pin analog stamps stay in `cs-engine`; this crate reports GPIO direction

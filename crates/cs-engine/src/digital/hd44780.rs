@@ -374,7 +374,7 @@ impl Hd44780State {
         rows
     }
 
-    /// Encodes the visible character patterns into a hex string for QML/UI.
+    /// Encodes the visible character patterns into a hex string for the UI.
     /// Format: for each character from top-left to bottom-right, 8 bytes
     /// formatted as 16 uppercase hex characters (2 hex chars per row byte).
     pub fn hex_bitmap(&self) -> String {

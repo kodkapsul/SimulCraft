@@ -39,15 +39,15 @@ pub fn get_session(project_dir: &str) -> Option<ProjectSession> {
 }
 
 fn discover_session(key: &str) -> Option<ProjectSession> {
-    // 1. Try reading circuitsimulator.ini from candidate locations
-    let mut ini_paths = vec![settings::data_dir().join("circuitsimulator.ini")];
+    // 1. Try reading simulcraft.ini from candidate locations
+    let mut ini_paths = vec![settings::data_dir().join("simulcraft.ini")];
     if let Some(d) = dirs::data_dir() {
-        ini_paths.push(d.join("circuitsimulator").join("circuitsimulator.ini"));
-        ini_paths.push(d.join("Circuit Simulator").join("circuitsimulator.ini"));
+        ini_paths.push(d.join("simulcraft").join("simulcraft.ini"));
+        ini_paths.push(d.join("SimulCraft").join("simulcraft.ini"));
     }
     if let Some(c) = dirs::config_dir() {
-        ini_paths.push(c.join("circuitsimulator").join("circuitsimulator.ini"));
-        ini_paths.push(c.join("Circuit Simulator").join("circuitsimulator.ini"));
+        ini_paths.push(c.join("simulcraft").join("simulcraft.ini"));
+        ini_paths.push(c.join("SimulCraft").join("simulcraft.ini"));
     }
 
     for ini_path in ini_paths {

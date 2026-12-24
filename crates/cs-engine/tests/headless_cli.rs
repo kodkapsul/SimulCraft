@@ -7,7 +7,7 @@ use std::thread;
 use std::time::Duration;
 
 fn run(args: &[&str]) -> std::process::Output {
-    Command::new(env!("CARGO_BIN_EXE_circuitsimulator-cli"))
+    Command::new(env!("CARGO_BIN_EXE_simulcraft-cli"))
         .args(args)
         .output()
         .expect("headless executable should start")
@@ -17,7 +17,7 @@ fn run(args: &[&str]) -> std::process::Output {
 fn help_and_argument_errors() {
     let help = run(&["--help"]);
     assert!(help.status.success());
-    assert!(String::from_utf8_lossy(&help.stdout).contains("circuitsimulator-cli -runcirc"));
+    assert!(String::from_utf8_lossy(&help.stdout).contains("simulcraft-cli -runcirc"));
 
     for args in [&[][..], &["-runcirc"][..]] {
         let output = run(args);
@@ -36,7 +36,7 @@ fn circuit_starts_and_runs_until_interrupted() {
         .join("tests")
         .join("fixtures")
         .join("divider.sim1");
-    let mut child = Command::new(env!("CARGO_BIN_EXE_circuitsimulator-cli"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_simulcraft-cli"))
         .arg("-runcirc")
         .arg(circuit)
         .stdout(Stdio::piped())

@@ -3,7 +3,7 @@ name = "cs-engine"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Circuit Simulator analog + digital engine (no Qt)"
+description = "SimulCraft analog and digital engine"
 
 [features]
 default = ["native-audio", "native-serial"]
@@ -26,7 +26,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json.workspace = true
 serialport = { version = "4", optional = true }
 skrifa = "0.35"
-# Headless frames for Save Image and render_viewport. The window presenter stays in cs-app.
+# Headless frames for Save Image and render_viewport.
 vello = { version = "0.5", default-features = false, features = ["wgpu"] }
 
 [build-dependencies]

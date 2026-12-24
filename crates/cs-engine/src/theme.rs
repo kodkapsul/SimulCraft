@@ -1,11 +1,9 @@
 /// Standard border and outline stroke width for all components (in scene pixels).
 pub const COMPONENT_BORDER_WIDTH: f64 = 1.0;
 
-/// Application-wide Qt `QPalette` RGB values (`0x00RRGGBB`), matching the
-/// C-ABI `CsQtPalette` struct consumed by `cs-app/cpp/theme.cpp`.
-#[repr(C)]
+/// Application-wide RGB palette for the desktop interface.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct QtPaletteColors {
+pub struct UiPaletteColors {
     pub window: u32,
     pub window_text: u32,
     pub base: u32,
@@ -474,7 +472,7 @@ impl ColorTheme {
         }
     }
 
-    /// Returns a Qt `#AARRGGBB` hex color string for full alpha or partial alpha.
+    /// Returns an `#AARRGGBB` hex color string for full or partial alpha.
     pub fn get_hex(c: ColorId, dark: bool) -> String {
         let (r, g, b, a) = Self::get_rgba(c, dark);
         if a == 255 {
@@ -611,17 +609,17 @@ impl ColorTheme {
         )
     }
 
-    /// Central Qt `QPalette` colors for light and dark UI modes.
-    pub const fn qt_palette(dark: bool) -> QtPaletteColors {
+    /// Central colors for light and dark UI modes.
+    pub const fn ui_palette(dark: bool) -> UiPaletteColors {
         const fn rgb(r: u8, g: u8, b: u8) -> u32 {
             ((r as u32) << 16) | ((g as u32) << 8) | (b as u32)
         }
-        const GRAY: u32 = rgb(160, 160, 164); // Qt::gray
-        const RED: u32 = rgb(255, 0, 0); // Qt::red
-        const WHITE: u32 = rgb(255, 255, 255); // Qt::white
+        const GRAY: u32 = rgb(160, 160, 164);
+        const RED: u32 = rgb(255, 0, 0);
+        const WHITE: u32 = rgb(255, 255, 255);
 
         if dark {
-            QtPaletteColors {
+            UiPaletteColors {
                 window: rgb(30, 30, 30),
                 window_text: rgb(230, 230, 230),
                 base: rgb(42, 42, 42),
@@ -647,7 +645,7 @@ impl ColorTheme {
                 light: rgb(80, 80, 80),
             }
         } else {
-            QtPaletteColors {
+            UiPaletteColors {
                 window: rgb(250, 250, 250),
                 window_text: rgb(30, 30, 30),
                 base: WHITE,
@@ -799,10 +797,10 @@ mod tests {
     }
 
     #[test]
-    fn qt_palette_buttons_separate_from_window_and_inputs() {
+    fn ui_palette_buttons_separate_from_window_and_inputs() {
         let luma = |rgb: u32| -> i32 { ((rgb >> 16) & 0xff) as i32 };
         for dark in [false, true] {
-            let pal = ColorTheme::qt_palette(dark);
+            let pal = ColorTheme::ui_palette(dark);
             assert!(
                 (luma(pal.button) - luma(pal.window)).abs() >= 16,
                 "button fill must clearly separate from window (dark={dark})"

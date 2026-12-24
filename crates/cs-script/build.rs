@@ -1,6 +1,6 @@
 //! Compile the vendored AngelScript C++ engine plus a small C ABI host.
 //!
-//! Flags match `CircuitSimulator.pri` (`-fno-strict-aliasing`, the warning
+//! Flags match `SimulCraft.pri` (`-fno-strict-aliasing`, the warning
 //! suppressions, and the platform callfunc sources).
 
 use std::path::PathBuf;

@@ -1,11 +1,11 @@
 //! Analog + digital engine: modified nodal analysis, primitive parts, `.circ1`
-//! load, the Qt-free circuit canvas, overlay layout, the component catalog,
+//! load, the circuit canvas, overlay layout, the component catalog,
 //! live instruments, plot sample buffers, the event-driven logic engine,
 //! TestUnit batch tests, host serial (`serialport`) and audio (`cpal`),
 //! PNG/JPEG/BMP/SVG export from the canvas scene.
 //! Headless CLI (`-nogui` / `-runcirc` / `-test`) lives in [`headless`].
 //!
-//! No Qt. PIC12 / PIC14 / AVR / 8051 / 6502 / Z80 cores live in `cs-mcu` and step through [`mcu`].
+//! PIC12 / PIC14 / AVR / 8051 / 6502 / Z80 cores live in `cs-mcu` and step through [`mcu`].
 //! QEMU ESP32/STM32 GPIO / USART / SPI / TWI / timer is [`qemu`] (live
 //! `qemu-system-*` when firmware is set); AngelScript `IoPort`/`IoPin`/
 //! `McuPort`/`McuPin`/`Uart`/`SPI`/`TWI` host APIs are [`script`]

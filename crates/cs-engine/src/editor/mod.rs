@@ -1,5 +1,5 @@
 //! Code editor support: compiler XML, `.cfg` sidecars, find/replace,
-//! word completion, and a clangd LSP client. No Qt.
+//! word completion, and a clangd LSP client.
 
 pub mod arduino;
 pub mod ascript;

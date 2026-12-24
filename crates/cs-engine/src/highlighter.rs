@@ -1,6 +1,4 @@
-//! Port of C++ `Highlighter` over the custom `.syntax` files. Output is HTML
-//! for a QML overlay (`Text.RichText`); qt-bridge cannot host
-//! `QSyntaxHighlighter`.
+//! Syntax highlighter for custom `.syntax` files. Output is HTML for the UI.
 
 use crate::compat::simulide;
 use crate::theme::{ColorId, ColorTheme};
@@ -165,8 +163,8 @@ fn guess_asm(path: &str) -> &'static str {
     }
 }
 
-/// Port of C++ `Highlighter::darkColor`: invert HSL lightness, floor at 140.
-/// Qt `QColor::getHsl`/`setHsl` integers are h 0..=359 (or -1), s/l 0..=255.
+/// Invert HSL lightness for dark mode, with a floor at 140.
+/// HSL integers use h 0..=359 (or -1), s/l 0..=255.
 fn dark_color(c: u32) -> u32 {
     let r = ((c >> 16) & 0xFF) as i32;
     let g = ((c >> 8) & 0xFF) as i32;
@@ -534,11 +532,8 @@ fn sanitize_font_family(family: &str) -> String {
 }
 
 fn pre_open(font_family: &str, font_size: i32, dark: bool) -> String {
-    // Qt's rich-text default stylesheet sets `pre { font-family: fixed }`,
-    // which ignores Text.font. C++ never hit this: QSyntaxHighlighter painted
-    // the same QTextDocument whose defaultFont was the user's editor QFont.
-    // Trailing '\n' is consumed by QTextHtmlParser's `<pre>\n` stripping rule
-    // so a leading newline in the document itself is never eaten.
+    // The leading newline protects document content from `<pre>` whitespace
+    // normalization in HTML renderers.
     let family = sanitize_font_family(font_family);
     let size = font_size.clamp(6, 72);
     let fg = ColorTheme::rgb_u32(ColorId::EditorText, dark);

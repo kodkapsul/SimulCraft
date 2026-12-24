@@ -462,7 +462,7 @@ fn moving_a_component_dirties_old_and_new_rects_not_full() {
     let ch = c.mouse_move(mid.x, mid.y, BUTTON_LEFT, 0);
     assert!(
         !ch.items,
-        "dragging must dirty-region raster without rebuilding the QML items model"
+        "dragging must dirty-region raster without rebuilding the UI item model"
     );
     let dirty = c.peek_dirty().clone();
     assert!(
@@ -525,7 +525,7 @@ fn wheel_on_volt_source_dirties_item_without_items_model() {
     let ch = c.wheel(0.0, 0.0, 0.0, -120.0, knob.x, knob.y, 0);
     assert!(
         !ch.items,
-        "knob wheel must not set Change.items (QML JSON rebuild)"
+        "knob wheel must not set Change.items (UI model rebuild)"
     );
     assert!(!ch.history);
     let dirty = c.take_dirty();
@@ -3088,7 +3088,7 @@ fn pot_wiper_through_bus_marks_modified() {
     assert!(!c.is_modified());
 
     let change = c.set_pot_wiper(&id, 0.75);
-    assert!(!change.items, "wiper must not rebuild the QML items model");
+    assert!(!change.items, "wiper must not rebuild the UI item model");
     assert!(c.is_modified());
     assert!(c.to_circ1().contains("Wiper=\"0.75\""), "{}", c.to_circ1());
 }
@@ -3102,7 +3102,7 @@ fn live_push_does_not_mark_modified() {
     let change = c.set_push_state(&id, true);
     assert!(
         !change.items,
-        "live push must not rebuild the QML items model"
+        "live push must not rebuild the UI item model"
     );
     assert!(!change.history);
     assert!(!c.is_modified());
@@ -3875,7 +3875,7 @@ fn right_click_subpackage_pin_notifies_items_and_resolves_ids() {
     let ch = c.mouse_press(crate::canvas::BUTTON_RIGHT, pin_item.x, pin_item.y, 0);
     assert!(
         ch.items,
-        "right-clicking a pin must set items=true so QML pinMenu properties refresh"
+        "right-clicking a pin must refresh its UI properties"
     );
     assert!(c.has_pin_hit());
     assert_eq!(c.hit_pin_id(), Some(full_pin_id.as_str()));
@@ -5063,7 +5063,7 @@ fn interactive_hit_zones_suppress_auto_open_and_double_click_properties() {
     assert_eq!(c.single_selected_item_uid(), Some(sw_id.as_str()));
     assert!(!c.can_auto_open_properties());
 
-    // Rapid second click (Qt sequence: press -> double_click -> release) toggles back
+    // A rapid second click (press -> double-click -> release) toggles back.
     // without opening the standalone properties window.
     c.mouse_press(BUTTON_LEFT, sw_pt.x, sw_pt.y, 0);
     let dbl = c.mouse_double_click(BUTTON_LEFT, sw_pt.x, sw_pt.y, 0);

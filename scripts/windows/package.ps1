@@ -29,7 +29,7 @@ Copy-Item (Join-Path $Root "COPYING") (Join-Path $Dist "COPYING.txt")
 Copy-Item (Join-Path $Root "resources\icons\simulcraft.ico") $Dist
 
 if (-not $MingwBin) {
-    foreach ($candidate in @("C:\msys64\mingw64\bin", (Get-Command gcc -ErrorAction SilentlyContinue).Source)) {
+    foreach ($candidate in @("C:\msys64\ucrt64\bin", "C:\msys64\mingw64\bin", (Get-Command gcc -ErrorAction SilentlyContinue).Source)) {
         if ($candidate -and (Test-Path $candidate)) {
             $MingwBin = if (Test-Path -PathType Leaf $candidate) {
                 Split-Path $candidate

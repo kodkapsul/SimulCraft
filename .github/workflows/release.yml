@@ -18,102 +18,123 @@ env:
   CARGO_INCREMENTAL: "0"
 
 jobs:
-  build:
-    name: Build (${{ matrix.name }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Ubuntu
-            os: ubuntu-24.04
-          - name: Windows
-            os: windows-latest
-            extension: .exe
-          - name: macOS
-            os: macos-latest
+  version:
+    name: Read release version
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Verify tag matches Cargo.toml version
-        if: startsWith(github.ref, 'refs/tags/')
+      - uses: actions/checkout@v5
+      - name: Verify release version
+        id: version
         shell: pwsh
         run: |
-          $tagVersion = "${{ github.ref_name }}"
           $cargoToml = Get-Content -Raw Cargo.toml
-          if ($cargoToml -match '(?ms)^\[workspace\.package\]\s+.*?^\s*version\s*=\s*"([^"]+)"') {
-            $cargoVersion = $Matches[1]
-          } else {
-            Write-Error "Could not parse workspace version"
-            exit 1
+          if ($cargoToml -notmatch '(?ms)^\[workspace\.package\]\s+.*?^\s*version\s*=\s*"([^"]+)"') {
+            throw "Could not parse workspace version"
           }
-          if ($tagVersion -ne $cargoVersion) {
-            Write-Error "Git tag ($tagVersion) does not match Cargo version ($cargoVersion)."
-            exit 1
+          $version = $Matches[1]
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $tag = "${{ github.ref_name }}".TrimStart("v")
+            if ($tag -ne $version) { throw "Tag $tag does not match Cargo version $version" }
           }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
-      - name: Install MinGW
-        if: runner.os == 'Windows'
+  windows:
+    name: Windows installer and portable
+    needs: version
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: msys2/setup-msys2@v2
         id: msys2
-        uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
           update: false
           install: mingw-w64-x86_64-gcc
           path-type: inherit
-
-      - name: Select the Windows compilers
-        if: runner.os == 'Windows'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable-x86_64-pc-windows-gnu
+      - name: Configure GNU toolchain
         shell: pwsh
         run: |
+          $mingw = Join-Path "${{ steps.msys2.outputs.msys2-location }}" "mingw64\bin"
           "CC=gcc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "CXX=g++" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+          $mingw | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release -p simulcraft
+      - name: Install Inno Setup
+        run: choco install innosetup -y
+      - name: Package Windows assets
+        shell: pwsh
+        run: |
+          $mingw = Join-Path "${{ steps.msys2.outputs.msys2-location }}" "mingw64\bin"
+          ./scripts/windows/package.ps1 `
+            -Configuration release `
+            -Version "${{ needs.version.outputs.version }}" `
+            -MingwBin $mingw `
+            -BuildInstaller
+      - uses: actions/upload-artifact@v4
         with:
-          toolchain: ${{ runner.os == 'Windows' && 'stable-x86_64-pc-windows-gnu' || 'stable' }}
+          name: release-windows
+          path: release-assets/*
+          if-no-files-found: error
 
-      - name: Install Linux packages
-        if: runner.os == 'Linux'
+  linux:
+    name: Linux Debian package
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y pkg-config g++ libudev-dev libvulkan-dev
+          sudo apt-get install -y pkg-config g++ libudev-dev libvulkan-dev dpkg-dev
           sudo apt-get install -y libasound2-dev || sudo apt-get install -y libasound-dev
-
-      - name: Prefer the MinGW runtime
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $msysRoot = "${{ steps.msys2.outputs.msys2-location }}"
-          (Join-Path $msysRoot "mingw64\bin") | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@v2
-
-      - name: Build release binary
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
         run: cargo build --release -p simulcraft
-
-      - name: Prepare release asset
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force release-assets | Out-Null
-          $binary = "target/release/simulcraft${{ matrix.extension }}"
-          $name = "simulcraft-${{ runner.os }}"
-          Compress-Archive -Path $binary -DestinationPath "release-assets/$name.zip"
-
-      - name: Upload release asset
-        uses: actions/upload-artifact@v4
+      - name: Package Debian asset
+        run: sh ./scripts/linux/package.sh "${{ needs.version.outputs.version }}" release
+      - uses: actions/upload-artifact@v4
         with:
-          name: release-${{ matrix.name }}
+          name: release-linux
+          path: release-assets/*
+          if-no-files-found: error
+
+  macos:
+    name: macOS Apple Silicon disk image
+    needs: version
+    runs-on: macos-14
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build Apple Silicon binary
+        run: |
+          cargo build --release --target aarch64-apple-darwin -p simulcraft
+          file target/aarch64-apple-darwin/release/simulcraft
+          lipo -archs target/aarch64-apple-darwin/release/simulcraft | grep -q arm64
+      - name: Package macOS asset
+        run: sh ./scripts/macos/package.sh "${{ needs.version.outputs.version }}" release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
           path: release-assets/*
           if-no-files-found: error
 
   publish:
     name: Publish GitHub Release
-    needs: build
+    needs: [windows, linux, macos]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
@@ -124,13 +145,18 @@ jobs:
         with:
           path: release-assets
           merge-multiple: true
-
       - name: Generate checksums
         working-directory: release-assets
         run: sha256sum * > SHA256SUMS.txt
-
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" release-assets/* --title "$TAG" --notes-from-tag --verify-tag
+        run: |
+          prerelease=()
+          if [[ "$TAG" == *-* ]]; then prerelease+=(--prerelease); fi
+          gh release create "$TAG" release-assets/* \
+            --title "SimulCraft $TAG" \
+            --notes-from-tag \
+            --verify-tag \
+            "${prerelease[@]}"

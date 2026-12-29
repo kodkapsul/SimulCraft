@@ -65,8 +65,9 @@ SimulCraft/
 │   ├── cs-mcu/       # Pure-Rust MCU cores (AVR, PIC, 8051, 6502, Z80) and hardware peripherals
 │   ├── cs-qemu/      # QEMU co-simulation bridge and shared-memory arena for ESP32/STM32
 │   └── cs-script/    # Embedded AngelScript engine binding
-├── resources/        # Icons, fonts, translations, and assets
-└── scripts/          # Translation synchronization
+├── assets/locales/   # JSON translation catalogs
+├── resources/        # Icons, fonts, and shared assets
+└── scripts/          # Translation synchronization and release packaging
 ```
 
 For the Turkish architecture guide, module responsibilities, and data flows,
@@ -100,6 +101,31 @@ cargo run -p simulcraft --release
 
 ```sh
 cargo test --workspace
+```
+
+### Release packages
+
+Version tags create these GitHub Release assets:
+
+- macOS Apple Silicon: `SimulCraft-<version>-macos-apple-silicon.dmg`
+- Windows installer: `SimulCraft-<version>-windows-x86_64-setup.exe`
+- Windows portable: `SimulCraft-<version>-windows-x86_64-portable.zip`
+- Debian / Ubuntu: `simulcraft_<version>_amd64.deb`
+
+The packaging jobs are defined in [release.yml](.github/workflows/release.yml).
+The same platform scripts can be run locally after building:
+
+```sh
+# Linux, after cargo build --release -p simulcraft
+sh scripts/linux/package.sh 0.1.15 release
+
+# macOS, after building target aarch64-apple-darwin
+sh scripts/macos/package.sh 0.1.15 release
+```
+
+```powershell
+# Windows, after installing Rust GNU and Inno Setup 6
+pwsh scripts/windows/package.ps1 -Configuration release -Version 0.1.15 -BuildInstaller
 ```
 
 The engine enables native audio and serial-port access by default. Hosts can

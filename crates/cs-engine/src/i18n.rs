@@ -1,17 +1,11 @@
-//! XML translation catalog loaded by the Rust desktop interface.
+//! JSON translation catalogs loaded by the Rust desktop interface.
 
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
-const TS: &[(&str, &str)] = &[
-    (
-        "en",
-        include_str!("../../../resources/translations/simulcraft_en.ts"),
-    ),
-    (
-        "tr",
-        include_str!("../../../resources/translations/simulcraft_tr.ts"),
-    ),
+const CATALOGS: &[(&str, &str)] = &[
+    ("en", include_str!("../../../assets/locales/en.json")),
+    ("tr", include_str!("../../../assets/locales/tr.json")),
 ];
 
 struct Catalog {
@@ -21,14 +15,14 @@ struct Catalog {
 
 impl Catalog {
     fn load(locale: &str) -> Self {
-        let src = TS
+        let src = CATALOGS
             .iter()
             .find(|(c, _)| *c == locale)
             .map(|(_, s)| *s)
             .unwrap_or("");
         Self {
             locale: locale.into(),
-            map: parse_ts(src),
+            map: parse_catalog(src),
         }
     }
 }
@@ -39,7 +33,7 @@ fn state() -> &'static Mutex<Catalog> {
 }
 
 pub fn set_locale(locale: &str) {
-    let loc = if TS.iter().any(|(c, _)| *c == locale) {
+    let loc = if CATALOGS.iter().any(|(c, _)| *c == locale) {
         locale
     } else {
         "en"
@@ -55,8 +49,7 @@ pub fn locale() -> String {
     state().lock().expect("i18n lock").locale.clone()
 }
 
-/// Look up `source` (the English `qsTr` / `tr()` string). Missing entries
-/// return the source unchanged.
+/// Look up a source string. Missing entries return the source unchanged.
 pub fn tr(source: &str) -> String {
     let g = state().lock().expect("i18n lock");
     g.map
@@ -74,94 +67,11 @@ macro_rules! tr_noop {
     };
 }
 
-fn parse_ts(src: &str) -> HashMap<String, String> {
-    let mut map = HashMap::new();
-    let mut rest = src;
-    while let Some(start) = rest.find("<message") {
-        let after = &rest[start..];
-        let Some(end) = after.find("</message>") else {
-            break;
-        };
-        let block = &after[..end];
-        rest = &after[end + 10..];
-        if translation_attr(block, "vanished") {
-            continue;
-        }
-        let Some(source) = extract_tag(block, "source") else {
-            continue;
-        };
-        let Some(translation) = extract_tag(block, "translation") else {
-            continue;
-        };
-        if translation.is_empty() {
-            continue;
-        }
-        map.insert(source, translation);
-    }
-    map
-}
-
-fn translation_attr(block: &str, attr: &str) -> bool {
-    if let Some(i) = block.find("<translation") {
-        if let Some(gt) = block[i..].find('>') {
-            return block[i..i + gt].contains(&format!("type=\"{attr}\""));
-        }
-    }
-    false
-}
-
-fn extract_tag(block: &str, tag: &str) -> Option<String> {
-    let open = format!("<{tag}");
-    let i = block.find(&open)?;
-    let after = &block[i + open.len()..];
-    let gt = after.find('>')?;
-    let content = &after[gt + 1..];
-    let close = format!("</{tag}>");
-    let j = content.find(&close)?;
-    Some(decode_entities(&content[..j]))
-}
-
-fn decode_entities(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    let mut rest = s;
-    while let Some(i) = rest.find('&') {
-        out.push_str(&rest[..i]);
-        rest = &rest[i + 1..];
-        if let Some(end) = rest.find(';') {
-            let ent = &rest[..end];
-            rest = &rest[end + 1..];
-            match ent {
-                "amp" => out.push('&'),
-                "lt" => out.push('<'),
-                "gt" => out.push('>'),
-                "quot" => out.push('"'),
-                "apos" => out.push('\''),
-                "nbsp" => out.push('\u{a0}'),
-                other if other.starts_with('#') => {
-                    let num = other.trim_start_matches('#');
-                    let cp = if let Some(hex) = num.strip_prefix('x') {
-                        u32::from_str_radix(hex, 16).ok()
-                    } else {
-                        num.parse().ok()
-                    };
-                    if let Some(c) = cp.and_then(char::from_u32) {
-                        out.push(c);
-                    }
-                }
-                other => {
-                    out.push('&');
-                    out.push_str(other);
-                    out.push(';');
-                }
-            }
-        } else {
-            out.push('&');
-            out.push_str(rest);
-            break;
-        }
-    }
-    out.push_str(rest);
-    out
+fn parse_catalog(src: &str) -> HashMap<String, String> {
+    let mut catalog: HashMap<String, String> =
+        serde_json::from_str(src).expect("embedded locale catalog must be valid JSON");
+    catalog.retain(|_, translation| !translation.is_empty());
+    catalog
 }
 
 #[cfg(test)]
@@ -218,8 +128,10 @@ mod tests {
     }
 
     #[test]
-    fn entities() {
-        assert_eq!(decode_entities("&amp;File"), "&File");
-        assert_eq!(decode_entities("A &#xa; B"), "A \n B");
+    fn json_catalog_decodes_escaped_strings() {
+        let map = parse_catalog(r#"{"&File":"&Dosya","A\nB":"Satır","Missing":""}"#);
+        assert_eq!(map["&File"], "&Dosya");
+        assert_eq!(map["A\nB"], "Satır");
+        assert!(!map.contains_key("Missing"));
     }
 }

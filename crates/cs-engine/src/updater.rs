@@ -2,8 +2,8 @@
 //!
 //! Queries the GitHub REST API (`/repos/kodkapsul/SimulCraft/releases/latest`),
 //! compares semantic versions, detects the active installation format
-//! (Windows Inno Setup installer vs. portable archive, Linux AppImage vs. Debian
-//! package, macOS disk image), and downloads the matching release asset.
+//! (Windows Inno Setup installer vs. portable archive, Linux Debian package,
+//! macOS Apple Silicon disk image), and downloads the matching release asset.
 
 use std::cmp::Ordering;
 use std::env;
@@ -78,7 +78,7 @@ impl BuildKind {
             Self::WindowsPortable => i18n::tr("Windows Portable (.zip)"),
             Self::LinuxAppImage => i18n::tr("Linux AppImage (.AppImage)"),
             Self::LinuxDeb => i18n::tr("Debian / Ubuntu Package (.deb)"),
-            Self::MacOsDmg => i18n::tr("macOS Disk Image (.dmg)"),
+            Self::MacOsDmg => i18n::tr("macOS Apple Silicon Disk Image (.dmg)"),
         }
     }
 
@@ -590,8 +590,8 @@ mod tests {
         "prerelease": false,
         "assets": [
             {
-                "name": "SimulCraft-x86_64.AppImage",
-                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-x86_64.AppImage",
+                "name": "SimulCraft-0.1.6-linux.AppImage",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-0.1.6-linux.AppImage",
                 "size": 45088768
             },
             {
@@ -600,13 +600,13 @@ mod tests {
                 "size": 31457280
             },
             {
-                "name": "SimulCraft-setup.exe",
-                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-setup.exe",
+                "name": "SimulCraft-0.1.6-windows-x86_64-setup.exe",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-0.1.6-windows-x86_64-setup.exe",
                 "size": 26214400
             },
             {
-                "name": "SimulCraft-windows-x86_64.zip",
-                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-windows-x86_64.zip",
+                "name": "SimulCraft-0.1.6-windows-x86_64-portable.zip",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-0.1.6-windows-x86_64-portable.zip",
                 "size": 36700160
             },
             {
@@ -615,8 +615,8 @@ mod tests {
                 "size": 1024
             },
             {
-                "name": "SimulCraft-macos.dmg",
-                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-macos.dmg",
+                "name": "SimulCraft-0.1.6-macos-apple-silicon.dmg",
+                "browser_download_url": "https://github.com/kodkapsul/SimulCraft/releases/download/0.1.6/SimulCraft-0.1.6-macos-apple-silicon.dmg",
                 "size": 39845888
             },
             {
@@ -651,22 +651,37 @@ mod tests {
 
         let win_installer_first = info.assets_for_os("windows", BuildKind::WindowsInstaller);
         assert_eq!(win_installer_first.len(), 2);
-        assert_eq!(win_installer_first[0].name, "SimulCraft-setup.exe");
-        assert_eq!(win_installer_first[1].name, "SimulCraft-windows-x86_64.zip");
+        assert_eq!(
+            win_installer_first[0].name,
+            "SimulCraft-0.1.6-windows-x86_64-setup.exe"
+        );
+        assert_eq!(
+            win_installer_first[1].name,
+            "SimulCraft-0.1.6-windows-x86_64-portable.zip"
+        );
 
         let win_portable_first = info.assets_for_os("windows", BuildKind::WindowsPortable);
         assert_eq!(win_portable_first.len(), 2);
-        assert_eq!(win_portable_first[0].name, "SimulCraft-windows-x86_64.zip");
-        assert_eq!(win_portable_first[1].name, "SimulCraft-setup.exe");
+        assert_eq!(
+            win_portable_first[0].name,
+            "SimulCraft-0.1.6-windows-x86_64-portable.zip"
+        );
+        assert_eq!(
+            win_portable_first[1].name,
+            "SimulCraft-0.1.6-windows-x86_64-setup.exe"
+        );
 
         let linux_deb_first = info.assets_for_os("linux", BuildKind::LinuxDeb);
         assert_eq!(linux_deb_first.len(), 2);
         assert_eq!(linux_deb_first[0].name, "simulcraft_0.1.6_amd64.deb");
-        assert_eq!(linux_deb_first[1].name, "SimulCraft-x86_64.AppImage");
+        assert_eq!(linux_deb_first[1].name, "SimulCraft-0.1.6-linux.AppImage");
 
         let macos_assets = info.assets_for_os("macos", BuildKind::MacOsDmg);
         assert_eq!(macos_assets.len(), 1);
-        assert_eq!(macos_assets[0].name, "SimulCraft-macos.dmg");
+        assert_eq!(
+            macos_assets[0].name,
+            "SimulCraft-0.1.6-macos-apple-silicon.dmg"
+        );
     }
 
     #[test]

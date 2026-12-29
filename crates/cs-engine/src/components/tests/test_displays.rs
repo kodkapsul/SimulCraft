@@ -1,5 +1,6 @@
 //! Tests for display and indicator components: LEDs, 7-segments, matrices, and LCDs.
 
+use super::recorder::DrawOp;
 use super::recorder::record_part_paint;
 use crate::components::led::Led;
 use crate::components::seven_segment::SevenSegment;
@@ -14,6 +15,24 @@ fn test_led_color_and_properties() {
     let rec = record_part_paint(&Part::Led(led.clone()));
     assert!(rec.is_all_finite());
     assert_eq!(led.pin_geoms().len(), 2, "LED has 2 pins (Anode, Cathode)");
+    assert!(rec.ops.iter().any(|op| {
+        matches!(
+            op,
+            DrawOp::StrokePoly {
+                pts,
+                close: true,
+                ..
+            } if pts.len() == 3
+        )
+    }));
+    assert!(rec.ops.iter().any(|op| matches!(
+        op,
+        DrawOp::Line {
+            x0: 5.0,
+            x1: 5.0,
+            ..
+        }
+    )));
 
     // Test Blue LED
     led.set_prop_text("Color", "Blue").unwrap();

@@ -361,6 +361,9 @@ impl Drawable for Led {
 
         let fore = led_fore_color(self.color.as_str());
         paint_indicator_bulb(d, ctx, 2.0, 0.0, 8.0, fore, &state);
+        let diode = [[-3.5, -4.0], [5.0, 0.0], [-3.5, 4.0]];
+        d.stroke_poly(&diode, ctx.pal.border, 1.25, true);
+        d.line(5.0, -5.0, 5.0, 5.0, ctx.pal.border, 1.25);
         true
     }
 }
